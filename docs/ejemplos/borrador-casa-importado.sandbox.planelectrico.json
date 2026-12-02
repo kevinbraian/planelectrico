@@ -1,0 +1,2570 @@
+{
+  "app": "planelectrico",
+  "tipo": "sandbox",
+  "exportadoEn": "2026-10-06T00:10:07.493Z",
+  "aviso": "Ayuda de diseño. No reemplaza el proyecto ni la verificación de un profesional matriculado.",
+  "sandbox": {
+    "version": 1,
+    "id": "Ki81L6tbxz",
+    "nombre": "Borrador de la casa (importado)",
+    "opciones": {
+      "metodo": "embutida_B1",
+      "longitudPorDefectoM": 5
+    },
+    "nodos": {
+      "rfysYLZ2pA": {
+        "id": "rfysYLZ2pA",
+        "nombre": "Acometida",
+        "x": 4940,
+        "y": 60,
+        "tipo": "fuente",
+        "sistema": "monofasico",
+        "iccOrigenA": 3000,
+        "rbOhm": 1
+      },
+      "arTzm2_-NW": {
+        "id": "arTzm2_-NW",
+        "x": 4940,
+        "y": 220,
+        "tipo": "jabalina",
+        "raOhm": 10
+      },
+      "MKzm_4AkH1": {
+        "id": "MKzm_4AkH1",
+        "nombre": "Térmica principal",
+        "x": 4620,
+        "y": -40,
+        "tipo": "pia",
+        "inA": 20,
+        "curva": "C",
+        "polos": 2,
+        "poderDeCorteA": 3000,
+        "claseLimitacion": 3
+      },
+      "XqnRMc5DrF": {
+        "id": "XqnRMc5DrF",
+        "nombre": "Toma 1",
+        "x": 2200,
+        "y": 100,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        }
+      },
+      "FhRBWcYDrU": {
+        "id": "FhRBWcYDrU",
+        "nombre": "Toma 2",
+        "x": 2760,
+        "y": 100,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        }
+      },
+      "7SrAH9tx2h": {
+        "id": "7SrAH9tx2h",
+        "nombre": "Toma 3",
+        "x": 2740,
+        "y": 1160,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        }
+      },
+      "4RHfSLEK6c": {
+        "id": "4RHfSLEK6c",
+        "nombre": "Toma 4",
+        "x": 2000,
+        "y": 1380,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        }
+      },
+      "6HxiamrNFy": {
+        "id": "6HxiamrNFy",
+        "nombre": "Toma 5",
+        "x": 2120,
+        "y": 1380,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        }
+      },
+      "VgCShBCkuj": {
+        "id": "VgCShBCkuj",
+        "nombre": "Toma 6",
+        "x": 3660,
+        "y": 1360,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        }
+      },
+      "5SV6aFk39h": {
+        "id": "5SV6aFk39h",
+        "nombre": "Toma 7",
+        "x": 4480,
+        "y": 1380,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        }
+      },
+      "Qe8R0vYg-k": {
+        "id": "Qe8R0vYg-k",
+        "nombre": "Toma 8",
+        "x": 3480,
+        "y": 860,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        }
+      },
+      "SYaxN0pLc2": {
+        "id": "SYaxN0pLc2",
+        "nombre": "Toma 9",
+        "x": 4500,
+        "y": 680,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        }
+      },
+      "ZyIFXEMFte": {
+        "id": "ZyIFXEMFte",
+        "nombre": "Toma aire 1",
+        "x": 1860,
+        "y": 0,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        }
+      },
+      "KcSeW5mu2J": {
+        "id": "KcSeW5mu2J",
+        "nombre": "Aire 1",
+        "x": 1980,
+        "y": 120,
+        "enchufadoEn": "ZyIFXEMFte",
+        "tipo": "artefacto",
+        "catalogoId": "aire-3000",
+        "potencia": {
+          "valor": 1350,
+          "unidad": "W",
+          "fp": 0.9
+        },
+        "claseAislacion": "I"
+      },
+      "2DepM1Cif_": {
+        "id": "2DepM1Cif_",
+        "nombre": "Toma comedor",
+        "x": 3780,
+        "y": 260,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        }
+      },
+      "L09m-p1NDq": {
+        "id": "L09m-p1NDq",
+        "nombre": "Aire 2",
+        "x": 3900,
+        "y": 380,
+        "enchufadoEn": "2DepM1Cif_",
+        "tipo": "artefacto",
+        "catalogoId": "aire-3000",
+        "potencia": {
+          "valor": 1350,
+          "unidad": "W",
+          "fp": 0.9
+        },
+        "claseAislacion": "I"
+      },
+      "sNmKG2V7gm": {
+        "id": "sNmKG2V7gm",
+        "nombre": "Toma aire 3",
+        "x": 3060,
+        "y": 920,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        }
+      },
+      "d90XEyXqnb": {
+        "id": "d90XEyXqnb",
+        "nombre": "Aire 3",
+        "x": 3180,
+        "y": 1040,
+        "enchufadoEn": "sNmKG2V7gm",
+        "tipo": "artefacto",
+        "catalogoId": "aire-3000",
+        "potencia": {
+          "valor": 1350,
+          "unidad": "W",
+          "fp": 0.9
+        },
+        "claseAislacion": "I"
+      },
+      "h8cc55Mfy7": {
+        "id": "h8cc55Mfy7",
+        "nombre": "Toma aire 4",
+        "x": 4840,
+        "y": 1100,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        }
+      },
+      "zWjreMWg3i": {
+        "id": "zWjreMWg3i",
+        "nombre": "Aire 4",
+        "x": 4960,
+        "y": 1220,
+        "enchufadoEn": "h8cc55Mfy7",
+        "tipo": "artefacto",
+        "catalogoId": "aire-3000",
+        "potencia": {
+          "valor": 1350,
+          "unidad": "W",
+          "fp": 0.9
+        },
+        "claseAislacion": "I"
+      },
+      "ewLvV0ymS9": {
+        "id": "ewLvV0ymS9",
+        "nombre": "Zapatilla 1",
+        "x": 2400,
+        "y": 140,
+        "enchufadoEn": "XqnRMc5DrF",
+        "tipo": "regleta",
+        "capacidadMax": {
+          "corrienteA": 10
+        }
+      },
+      "docRwKMd0-": {
+        "id": "docRwKMd0-",
+        "nombre": "Zapatilla 2",
+        "x": 2480,
+        "y": 300,
+        "enchufadoEn": "XqnRMc5DrF",
+        "tipo": "regleta",
+        "capacidadMax": {
+          "corrienteA": 10
+        }
+      },
+      "s6FyPyLhja": {
+        "id": "s6FyPyLhja",
+        "nombre": "Zapatilla 3",
+        "x": 2920,
+        "y": 1100,
+        "enchufadoEn": "7SrAH9tx2h",
+        "tipo": "regleta",
+        "capacidadMax": {
+          "corrienteA": 10
+        }
+      },
+      "ncm3fwsduc": {
+        "id": "ncm3fwsduc",
+        "nombre": "Zapatilla 4",
+        "x": 3900,
+        "y": 180,
+        "enchufadoEn": "2DepM1Cif_",
+        "tipo": "regleta",
+        "capacidadMax": {
+          "corrienteA": 10
+        }
+      },
+      "KiiP-9Amzn": {
+        "id": "KiiP-9Amzn",
+        "nombre": "Zapatilla 5",
+        "x": 3920,
+        "y": 260,
+        "enchufadoEn": "2DepM1Cif_",
+        "tipo": "regleta",
+        "capacidadMax": {
+          "corrienteA": 10
+        }
+      },
+      "THDjUYsVcQ": {
+        "id": "THDjUYsVcQ",
+        "nombre": "Zapatilla 6",
+        "x": 4660,
+        "y": 740,
+        "enchufadoEn": "SYaxN0pLc2",
+        "tipo": "regleta",
+        "capacidadMax": {
+          "corrienteA": 10
+        }
+      },
+      "oKAf3fbwdx": {
+        "id": "oKAf3fbwdx",
+        "nombre": "Zapatilla 7",
+        "x": 3780,
+        "y": 1340,
+        "enchufadoEn": "VgCShBCkuj",
+        "tipo": "regleta",
+        "capacidadMax": {
+          "corrienteA": 10
+        }
+      },
+      "q3Bu4JdENL": {
+        "id": "q3Bu4JdENL",
+        "nombre": "Heladera 1",
+        "x": 3640,
+        "y": 740,
+        "enchufadoEn": "Qe8R0vYg-k",
+        "tipo": "artefacto",
+        "catalogoId": "heladera",
+        "potencia": {
+          "valor": 150,
+          "unidad": "W",
+          "fp": 0.8
+        },
+        "claseAislacion": "I"
+      },
+      "pZBBsHf3PG": {
+        "id": "pZBBsHf3PG",
+        "nombre": "Heladera 2",
+        "x": 3880,
+        "y": 1100,
+        "enchufadoEn": "VgCShBCkuj",
+        "tipo": "artefacto",
+        "catalogoId": "heladera",
+        "potencia": {
+          "valor": 150,
+          "unidad": "W",
+          "fp": 0.8
+        },
+        "claseAislacion": "I"
+      },
+      "BDUMuJaMgp": {
+        "id": "BDUMuJaMgp",
+        "nombre": "Horno eléctrico",
+        "x": 2340,
+        "y": 1320,
+        "enchufadoEn": "6HxiamrNFy",
+        "tipo": "artefacto",
+        "catalogoId": "horno-electrico",
+        "potencia": {
+          "valor": 1800,
+          "unidad": "W"
+        },
+        "claseAislacion": "I"
+      },
+      "78cqZ0TTlY": {
+        "id": "78cqZ0TTlY",
+        "nombre": "Computadora",
+        "x": 3060,
+        "y": 1120,
+        "enchufadoEn": "s6FyPyLhja",
+        "tipo": "artefacto",
+        "catalogoId": "pc",
+        "potencia": {
+          "valor": 300,
+          "unidad": "W"
+        },
+        "claseAislacion": "I"
+      },
+      "VCqUDlz1Bg": {
+        "id": "VCqUDlz1Bg",
+        "nombre": "Interruptor 1",
+        "x": 2900,
+        "y": 500,
+        "tipo": "interruptor"
+      },
+      "nDh1lW6DXW": {
+        "id": "nDh1lW6DXW",
+        "nombre": "Interruptor 2",
+        "x": 2900,
+        "y": 680,
+        "tipo": "interruptor"
+      },
+      "--GcMSByR7": {
+        "id": "--GcMSByR7",
+        "nombre": "Interruptor 3",
+        "x": 2500,
+        "y": 1320,
+        "tipo": "interruptor"
+      },
+      "3hVKTzCQt3": {
+        "id": "3hVKTzCQt3",
+        "nombre": "Interruptor 4",
+        "x": 3340,
+        "y": 680,
+        "tipo": "interruptor"
+      },
+      "cxyZ2S77s8": {
+        "id": "cxyZ2S77s8",
+        "nombre": "Interruptor 5",
+        "x": 3920,
+        "y": 600,
+        "tipo": "interruptor"
+      },
+      "aZDS48-Uj0": {
+        "id": "aZDS48-Uj0",
+        "nombre": "Interruptor 6",
+        "x": 3740,
+        "y": 1160,
+        "tipo": "interruptor"
+      },
+      "nXpQ6JnYj4": {
+        "id": "nXpQ6JnYj4",
+        "nombre": "Interruptor 7",
+        "x": 4880,
+        "y": 700,
+        "tipo": "interruptor"
+      },
+      "ohViS2B6RR": {
+        "id": "ohViS2B6RR",
+        "nombre": "Luz 1",
+        "x": 400,
+        "y": 180,
+        "tipo": "lampara",
+        "potencia": {
+          "valor": 12,
+          "unidad": "W"
+        },
+        "masaMetalica": false
+      },
+      "5arpoxRoMV": {
+        "id": "5arpoxRoMV",
+        "nombre": "Luz 2",
+        "x": 2060,
+        "y": 640,
+        "tipo": "lampara",
+        "potencia": {
+          "valor": 12,
+          "unidad": "W"
+        },
+        "masaMetalica": false
+      },
+      "gG8vNlD8yN": {
+        "id": "gG8vNlD8yN",
+        "nombre": "Luz 3",
+        "x": 2760,
+        "y": 300,
+        "tipo": "lampara",
+        "potencia": {
+          "valor": 12,
+          "unidad": "W"
+        },
+        "masaMetalica": false
+      },
+      "7UnHm75mwI": {
+        "id": "7UnHm75mwI",
+        "nombre": "Luz 4",
+        "x": 2760,
+        "y": 900,
+        "tipo": "lampara",
+        "potencia": {
+          "valor": 12,
+          "unidad": "W"
+        },
+        "masaMetalica": false
+      },
+      "nVkcbZmQKm": {
+        "id": "nVkcbZmQKm",
+        "nombre": "Luz 5",
+        "x": 1820,
+        "y": 1240,
+        "tipo": "lampara",
+        "potencia": {
+          "valor": 12,
+          "unidad": "W"
+        },
+        "masaMetalica": false
+      },
+      "3re6McGyF6": {
+        "id": "3re6McGyF6",
+        "nombre": "Luz 6",
+        "x": 3640,
+        "y": 440,
+        "tipo": "lampara",
+        "potencia": {
+          "valor": 12,
+          "unidad": "W"
+        },
+        "masaMetalica": false
+      },
+      "t-ZWU7W_gI": {
+        "id": "t-ZWU7W_gI",
+        "nombre": "Luz 7",
+        "x": 3780,
+        "y": 740,
+        "tipo": "lampara",
+        "potencia": {
+          "valor": 12,
+          "unidad": "W"
+        },
+        "masaMetalica": false
+      },
+      "PhZv2Jr5el": {
+        "id": "PhZv2Jr5el",
+        "nombre": "Luz 8",
+        "x": 3680,
+        "y": 920,
+        "tipo": "lampara",
+        "potencia": {
+          "valor": 12,
+          "unidad": "W"
+        },
+        "masaMetalica": false
+      },
+      "NeFS6H8zMG": {
+        "id": "NeFS6H8zMG",
+        "nombre": "Luz 9",
+        "x": 3580,
+        "y": 1220,
+        "tipo": "lampara",
+        "potencia": {
+          "valor": 12,
+          "unidad": "W"
+        },
+        "masaMetalica": false
+      },
+      "zvp8L-KAXD": {
+        "id": "zvp8L-KAXD",
+        "nombre": "Luz 10",
+        "x": 4440,
+        "y": 1040,
+        "tipo": "lampara",
+        "potencia": {
+          "valor": 12,
+          "unidad": "W"
+        },
+        "masaMetalica": false
+      },
+      "MFHl_rt_97": {
+        "id": "MFHl_rt_97",
+        "nombre": "Tubo",
+        "x": 1680,
+        "y": 540,
+        "tipo": "lampara",
+        "potencia": {
+          "valor": 18,
+          "unidad": "W"
+        },
+        "masaMetalica": false
+      },
+      "dee4g3yoPY": {
+        "id": "dee4g3yoPY",
+        "nombre": "Luz exterior",
+        "x": 4680,
+        "y": 260,
+        "tipo": "lampara",
+        "potencia": {
+          "valor": 12,
+          "unidad": "W"
+        },
+        "masaMetalica": false
+      },
+      "SVZnOIzOlM": {
+        "id": "SVZnOIzOlM",
+        "nombre": "Television",
+        "x": 4080,
+        "y": 240,
+        "enchufadoEn": "ncm3fwsduc",
+        "tipo": "artefacto",
+        "potencia": {
+          "valor": 100,
+          "unidad": "W"
+        },
+        "claseAislacion": "I"
+      },
+      "IQAdlek7ep": {
+        "id": "IQAdlek7ep",
+        "nombre": "salva vita",
+        "x": 4460,
+        "y": -160,
+        "tipo": "diferencial",
+        "inA": 40,
+        "sensibilidadMa": 30,
+        "polos": 2
+      },
+      "ih9I3kTAxV": {
+        "id": "ih9I3kTAxV",
+        "nombre": "IUG",
+        "x": 4440,
+        "y": 0,
+        "tipo": "pia",
+        "inA": 20,
+        "curva": "C",
+        "polos": 2,
+        "poderDeCorteA": 3000,
+        "claseLimitacion": 3
+      },
+      "xkH8lNZ2PO": {
+        "id": "xkH8lNZ2PO",
+        "nombre": "TUG",
+        "x": 4320,
+        "y": -100,
+        "tipo": "pia",
+        "inA": 20,
+        "curva": "C",
+        "polos": 2,
+        "poderDeCorteA": 3000,
+        "claseLimitacion": 3
+      },
+      "1qzTb81YIv": {
+        "id": "1qzTb81YIv",
+        "x": 3780,
+        "y": 220,
+        "tipo": "empalme"
+      },
+      "MG2oAKXuVq": {
+        "id": "MG2oAKXuVq",
+        "x": 3820,
+        "y": 220,
+        "tipo": "empalme"
+      },
+      "AuFGuT3no8": {
+        "id": "AuFGuT3no8",
+        "x": 3860,
+        "y": 220,
+        "tipo": "empalme"
+      },
+      "NFw7q1bRnf": {
+        "id": "NFw7q1bRnf",
+        "x": 3480,
+        "y": 820,
+        "tipo": "empalme"
+      },
+      "PFLW6M78ei": {
+        "id": "PFLW6M78ei",
+        "x": 3520,
+        "y": 820,
+        "tipo": "empalme"
+      },
+      "Fo4EF9Kxbh": {
+        "id": "Fo4EF9Kxbh",
+        "x": 3560,
+        "y": 820,
+        "tipo": "empalme"
+      },
+      "1n4ZVx0Ral": {
+        "id": "1n4ZVx0Ral",
+        "x": 3060,
+        "y": 880,
+        "tipo": "empalme"
+      },
+      "2Vu0wiNm3d": {
+        "id": "2Vu0wiNm3d",
+        "x": 3100,
+        "y": 880,
+        "tipo": "empalme"
+      },
+      "6KSY6qzkoU": {
+        "id": "6KSY6qzkoU",
+        "x": 3140,
+        "y": 880,
+        "tipo": "empalme"
+      },
+      "rQffLMSRJZ": {
+        "id": "rQffLMSRJZ",
+        "x": 2740,
+        "y": 1120,
+        "tipo": "empalme"
+      },
+      "DQld43R1en": {
+        "id": "DQld43R1en",
+        "x": 2780,
+        "y": 1120,
+        "tipo": "empalme"
+      },
+      "78MLeaKgAF": {
+        "id": "78MLeaKgAF",
+        "x": 2820,
+        "y": 1120,
+        "tipo": "empalme"
+      },
+      "dzMYBiZZrK": {
+        "id": "dzMYBiZZrK",
+        "x": 2120,
+        "y": 1340,
+        "tipo": "empalme"
+      },
+      "howX7B89Rh": {
+        "id": "howX7B89Rh",
+        "x": 2160,
+        "y": 1340,
+        "tipo": "empalme"
+      },
+      "jk9RZd6vPo": {
+        "id": "jk9RZd6vPo",
+        "x": 2200,
+        "y": 1340,
+        "tipo": "empalme"
+      },
+      "z6D6gyAepN": {
+        "id": "z6D6gyAepN",
+        "x": 2000,
+        "y": 1340,
+        "tipo": "empalme"
+      },
+      "drLjWtg3sl": {
+        "id": "drLjWtg3sl",
+        "x": 2040,
+        "y": 1340,
+        "tipo": "empalme"
+      },
+      "8qSK84m72s": {
+        "id": "8qSK84m72s",
+        "x": 2080,
+        "y": 1340,
+        "tipo": "empalme"
+      },
+      "1EFQTYHm8o": {
+        "id": "1EFQTYHm8o",
+        "x": 2200,
+        "y": 60,
+        "tipo": "empalme"
+      },
+      "xOTl4XkBc8": {
+        "id": "xOTl4XkBc8",
+        "x": 2240,
+        "y": 60,
+        "tipo": "empalme"
+      },
+      "xpM8qmoZjG": {
+        "id": "xpM8qmoZjG",
+        "x": 2280,
+        "y": 60,
+        "tipo": "empalme"
+      },
+      "7t6zV88n0i": {
+        "id": "7t6zV88n0i",
+        "x": 1860,
+        "y": -40,
+        "tipo": "empalme"
+      },
+      "2bbRdRPGo6": {
+        "id": "2bbRdRPGo6",
+        "x": 1900,
+        "y": -40,
+        "tipo": "empalme"
+      },
+      "2bY92QBXKp": {
+        "id": "2bY92QBXKp",
+        "x": 1940,
+        "y": -40,
+        "tipo": "empalme"
+      },
+      "kDNs8qMIXk": {
+        "id": "kDNs8qMIXk",
+        "x": 2760,
+        "y": 60,
+        "tipo": "empalme"
+      },
+      "QnB2BbBbGj": {
+        "id": "QnB2BbBbGj",
+        "x": 2800,
+        "y": 60,
+        "tipo": "empalme"
+      },
+      "ywl8CGPxlB": {
+        "id": "ywl8CGPxlB",
+        "x": 2840,
+        "y": 60,
+        "tipo": "empalme"
+      },
+      "AMYEjiQERj": {
+        "id": "AMYEjiQERj",
+        "x": 3660,
+        "y": 1320,
+        "tipo": "empalme"
+      },
+      "5pOnx3pLrK": {
+        "id": "5pOnx3pLrK",
+        "x": 3700,
+        "y": 1320,
+        "tipo": "empalme"
+      },
+      "tKP2qvEoYO": {
+        "id": "tKP2qvEoYO",
+        "x": 3740,
+        "y": 1320,
+        "tipo": "empalme"
+      },
+      "TsrbAw9Aio": {
+        "id": "TsrbAw9Aio",
+        "x": 4480,
+        "y": 1340,
+        "tipo": "empalme"
+      },
+      "IpWLtOHabU": {
+        "id": "IpWLtOHabU",
+        "x": 4520,
+        "y": 1340,
+        "tipo": "empalme"
+      },
+      "RS88WNA6i9": {
+        "id": "RS88WNA6i9",
+        "x": 4560,
+        "y": 1340,
+        "tipo": "empalme"
+      },
+      "Dn8E1vUPB2": {
+        "id": "Dn8E1vUPB2",
+        "x": 4840,
+        "y": 1060,
+        "tipo": "empalme"
+      },
+      "lELHG2CZTL": {
+        "id": "lELHG2CZTL",
+        "x": 4880,
+        "y": 1060,
+        "tipo": "empalme"
+      },
+      "jTYRDHsRYJ": {
+        "id": "jTYRDHsRYJ",
+        "x": 4920,
+        "y": 1060,
+        "tipo": "empalme"
+      },
+      "k7zjZ1i3gZ": {
+        "id": "k7zjZ1i3gZ",
+        "x": 4500,
+        "y": 640,
+        "tipo": "empalme"
+      },
+      "Qk5ut4fwnz": {
+        "id": "Qk5ut4fwnz",
+        "x": 4540,
+        "y": 640,
+        "tipo": "empalme"
+      },
+      "XPTVBRui3d": {
+        "id": "XPTVBRui3d",
+        "x": 2540,
+        "y": 1280,
+        "tipo": "empalme"
+      },
+      "ioPgBDrJvJ": {
+        "id": "ioPgBDrJvJ",
+        "x": 3380,
+        "y": 640,
+        "tipo": "empalme"
+      },
+      "LG3qG0sA4L": {
+        "id": "LG3qG0sA4L",
+        "x": 3780,
+        "y": 1120,
+        "tipo": "empalme"
+      },
+      "pLUwxDRGFu": {
+        "id": "pLUwxDRGFu",
+        "x": 4920,
+        "y": 660,
+        "tipo": "empalme"
+      },
+      "Uh8Bee7IoD": {
+        "id": "Uh8Bee7IoD",
+        "x": 4500,
+        "y": -60,
+        "tipo": "empalme"
+      },
+      "bRiUI2jZtf": {
+        "id": "bRiUI2jZtf",
+        "x": 4460,
+        "y": -60,
+        "tipo": "empalme"
+      }
+    },
+    "conductores": {
+      "kYxQSz3Vpy": {
+        "id": "kYxQSz3Vpy",
+        "de": {
+          "nodo": "rfysYLZ2pA",
+          "terminal": "L"
+        },
+        "a": {
+          "nodo": "MKzm_4AkH1",
+          "terminal": "Le"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 6
+      },
+      "BInRTAaYaF": {
+        "id": "BInRTAaYaF",
+        "de": {
+          "nodo": "rfysYLZ2pA",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "MKzm_4AkH1",
+          "terminal": "Ne"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 6
+      },
+      "0E8RYPBPxY": {
+        "id": "0E8RYPBPxY",
+        "de": {
+          "nodo": "MKzm_4AkH1",
+          "terminal": "Ls"
+        },
+        "a": {
+          "nodo": "1qzTb81YIv",
+          "terminal": "X"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 2.5
+      },
+      "7Y2IIeMtMR": {
+        "id": "7Y2IIeMtMR",
+        "de": {
+          "nodo": "MKzm_4AkH1",
+          "terminal": "Ns"
+        },
+        "a": {
+          "nodo": "MG2oAKXuVq",
+          "terminal": "X"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 2.5
+      },
+      "7nlCR3So_A": {
+        "id": "7nlCR3So_A",
+        "de": {
+          "nodo": "arTzm2_-NW",
+          "terminal": "PE"
+        },
+        "a": {
+          "nodo": "AuFGuT3no8",
+          "terminal": "X"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 7
+      },
+      "ITFxh-MeOm": {
+        "id": "ITFxh-MeOm",
+        "de": {
+          "nodo": "1qzTb81YIv",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "NFw7q1bRnf",
+          "terminal": "X"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 5.5
+      },
+      "bBOns87zCX": {
+        "id": "bBOns87zCX",
+        "de": {
+          "nodo": "MG2oAKXuVq",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "PFLW6M78ei",
+          "terminal": "X"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 5.5
+      },
+      "GJevkw27wW": {
+        "id": "GJevkw27wW",
+        "de": {
+          "nodo": "AuFGuT3no8",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "Fo4EF9Kxbh",
+          "terminal": "X"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 5.5
+      },
+      "Pbz_dpadyc": {
+        "id": "Pbz_dpadyc",
+        "de": {
+          "nodo": "NFw7q1bRnf",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "1n4ZVx0Ral",
+          "terminal": "X"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 3.5
+      },
+      "FjiqjmTpGK": {
+        "id": "FjiqjmTpGK",
+        "de": {
+          "nodo": "PFLW6M78ei",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "2Vu0wiNm3d",
+          "terminal": "X"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 3.5
+      },
+      "yUlyClcaAi": {
+        "id": "yUlyClcaAi",
+        "de": {
+          "nodo": "Fo4EF9Kxbh",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "6KSY6qzkoU",
+          "terminal": "X"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 3.5
+      },
+      "v7_8sY1gPp": {
+        "id": "v7_8sY1gPp",
+        "de": {
+          "nodo": "1n4ZVx0Ral",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "rQffLMSRJZ",
+          "terminal": "X"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 4
+      },
+      "Fei9X_QO7W": {
+        "id": "Fei9X_QO7W",
+        "de": {
+          "nodo": "2Vu0wiNm3d",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "DQld43R1en",
+          "terminal": "X"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 4
+      },
+      "7tCG1-TTjE": {
+        "id": "7tCG1-TTjE",
+        "de": {
+          "nodo": "6KSY6qzkoU",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "78MLeaKgAF",
+          "terminal": "X"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 4
+      },
+      "TcnZ5Do1UU": {
+        "id": "TcnZ5Do1UU",
+        "de": {
+          "nodo": "rQffLMSRJZ",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "dzMYBiZZrK",
+          "terminal": "X"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 5
+      },
+      "1R0yJvVEMB": {
+        "id": "1R0yJvVEMB",
+        "de": {
+          "nodo": "DQld43R1en",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "howX7B89Rh",
+          "terminal": "X"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 5
+      },
+      "juMIzBBSXS": {
+        "id": "juMIzBBSXS",
+        "de": {
+          "nodo": "78MLeaKgAF",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "jk9RZd6vPo",
+          "terminal": "X"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 5
+      },
+      "47J_bzgmNz": {
+        "id": "47J_bzgmNz",
+        "de": {
+          "nodo": "dzMYBiZZrK",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "z6D6gyAepN",
+          "terminal": "X"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 1.5
+      },
+      "ruEqHKiP-c": {
+        "id": "ruEqHKiP-c",
+        "de": {
+          "nodo": "howX7B89Rh",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "drLjWtg3sl",
+          "terminal": "X"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 1.5
+      },
+      "_xkcsvO-5A": {
+        "id": "_xkcsvO-5A",
+        "de": {
+          "nodo": "jk9RZd6vPo",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "8qSK84m72s",
+          "terminal": "X"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 1.5
+      },
+      "pcITHFlRUt": {
+        "id": "pcITHFlRUt",
+        "de": {
+          "nodo": "z6D6gyAepN",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "1EFQTYHm8o",
+          "terminal": "X"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 8.5
+      },
+      "NoqnvvWpFC": {
+        "id": "NoqnvvWpFC",
+        "de": {
+          "nodo": "drLjWtg3sl",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "xOTl4XkBc8",
+          "terminal": "X"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 8.5
+      },
+      "uQ5-U_AgHt": {
+        "id": "uQ5-U_AgHt",
+        "de": {
+          "nodo": "8qSK84m72s",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "xpM8qmoZjG",
+          "terminal": "X"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 8.5
+      },
+      "XKVqQYH4XV": {
+        "id": "XKVqQYH4XV",
+        "de": {
+          "nodo": "1EFQTYHm8o",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "7t6zV88n0i",
+          "terminal": "X"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 3
+      },
+      "OA4jjO4bkh": {
+        "id": "OA4jjO4bkh",
+        "de": {
+          "nodo": "xOTl4XkBc8",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "2bbRdRPGo6",
+          "terminal": "X"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 3
+      },
+      "P0_3Ow4xtB": {
+        "id": "P0_3Ow4xtB",
+        "de": {
+          "nodo": "xpM8qmoZjG",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "2bY92QBXKp",
+          "terminal": "X"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 3
+      },
+      "lM89uE-nuq": {
+        "id": "lM89uE-nuq",
+        "de": {
+          "nodo": "7t6zV88n0i",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "kDNs8qMIXk",
+          "terminal": "X"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 6
+      },
+      "QaUzny_tX2": {
+        "id": "QaUzny_tX2",
+        "de": {
+          "nodo": "2bbRdRPGo6",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "QnB2BbBbGj",
+          "terminal": "X"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 6
+      },
+      "BqaYSFl91M": {
+        "id": "BqaYSFl91M",
+        "de": {
+          "nodo": "2bY92QBXKp",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "ywl8CGPxlB",
+          "terminal": "X"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 6
+      },
+      "OdZdwOhLpI": {
+        "id": "OdZdwOhLpI",
+        "de": {
+          "nodo": "kDNs8qMIXk",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "AMYEjiQERj",
+          "terminal": "X"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 12
+      },
+      "_0lsaohoCt": {
+        "id": "_0lsaohoCt",
+        "de": {
+          "nodo": "QnB2BbBbGj",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "5pOnx3pLrK",
+          "terminal": "X"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 12
+      },
+      "rCDOMBEfFv": {
+        "id": "rCDOMBEfFv",
+        "de": {
+          "nodo": "ywl8CGPxlB",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "tKP2qvEoYO",
+          "terminal": "X"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 12
+      },
+      "zH-Ij038v6": {
+        "id": "zH-Ij038v6",
+        "de": {
+          "nodo": "AMYEjiQERj",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "TsrbAw9Aio",
+          "terminal": "X"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 5
+      },
+      "nHi_0F8Vxe": {
+        "id": "nHi_0F8Vxe",
+        "de": {
+          "nodo": "5pOnx3pLrK",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "IpWLtOHabU",
+          "terminal": "X"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 5
+      },
+      "UkWCvPHWDD": {
+        "id": "UkWCvPHWDD",
+        "de": {
+          "nodo": "tKP2qvEoYO",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "RS88WNA6i9",
+          "terminal": "X"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 5
+      },
+      "C25k9sIlC0": {
+        "id": "C25k9sIlC0",
+        "de": {
+          "nodo": "TsrbAw9Aio",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "Dn8E1vUPB2",
+          "terminal": "X"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 4
+      },
+      "wSr5Hv8k9g": {
+        "id": "wSr5Hv8k9g",
+        "de": {
+          "nodo": "IpWLtOHabU",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "lELHG2CZTL",
+          "terminal": "X"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 4
+      },
+      "XyNgQ0oB7F": {
+        "id": "XyNgQ0oB7F",
+        "de": {
+          "nodo": "RS88WNA6i9",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "jTYRDHsRYJ",
+          "terminal": "X"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 4
+      },
+      "Ah6BM9Hihc": {
+        "id": "Ah6BM9Hihc",
+        "de": {
+          "nodo": "Dn8E1vUPB2",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "k7zjZ1i3gZ",
+          "terminal": "X"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 5
+      },
+      "pMlj1csWwo": {
+        "id": "pMlj1csWwo",
+        "de": {
+          "nodo": "lELHG2CZTL",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "Qk5ut4fwnz",
+          "terminal": "X"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 5
+      },
+      "6cw3RW05K0": {
+        "id": "6cw3RW05K0",
+        "de": {
+          "nodo": "jTYRDHsRYJ",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "SYaxN0pLc2",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 5
+      },
+      "TbdVWYWHtG": {
+        "id": "TbdVWYWHtG",
+        "de": {
+          "nodo": "kDNs8qMIXk",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "VCqUDlz1Bg",
+          "terminal": "C"
+        },
+        "funcion": "alimentacion_efecto",
+        "seccionMm2": 1,
+        "longitudM": 4
+      },
+      "dvYddoQh0F": {
+        "id": "dvYddoQh0F",
+        "de": {
+          "nodo": "1n4ZVx0Ral",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "nDh1lW6DXW",
+          "terminal": "C"
+        },
+        "funcion": "alimentacion_efecto",
+        "seccionMm2": 1,
+        "longitudM": 3
+      },
+      "yT1rjg1sEg": {
+        "id": "yT1rjg1sEg",
+        "de": {
+          "nodo": "z6D6gyAepN",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "--GcMSByR7",
+          "terminal": "C"
+        },
+        "funcion": "alimentacion_efecto",
+        "seccionMm2": 1,
+        "longitudM": 1.5
+      },
+      "hd_FviLGjf": {
+        "id": "hd_FviLGjf",
+        "de": {
+          "nodo": "NFw7q1bRnf",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "3hVKTzCQt3",
+          "terminal": "C"
+        },
+        "funcion": "alimentacion_efecto",
+        "seccionMm2": 1,
+        "longitudM": 2.5
+      },
+      "4xrwq69z_h": {
+        "id": "4xrwq69z_h",
+        "de": {
+          "nodo": "1qzTb81YIv",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "cxyZ2S77s8",
+          "terminal": "C"
+        },
+        "funcion": "alimentacion_efecto",
+        "seccionMm2": 1,
+        "longitudM": 3.5
+      },
+      "x25JSc9Y5K": {
+        "id": "x25JSc9Y5K",
+        "de": {
+          "nodo": "AMYEjiQERj",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "aZDS48-Uj0",
+          "terminal": "C"
+        },
+        "funcion": "alimentacion_efecto",
+        "seccionMm2": 1,
+        "longitudM": 2.5
+      },
+      "d_qt2j338I": {
+        "id": "d_qt2j338I",
+        "de": {
+          "nodo": "k7zjZ1i3gZ",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "nXpQ6JnYj4",
+          "terminal": "C"
+        },
+        "funcion": "alimentacion_efecto",
+        "seccionMm2": 1,
+        "longitudM": 2
+      },
+      "0oNHj-kq2W": {
+        "id": "0oNHj-kq2W",
+        "de": {
+          "nodo": "XPTVBRui3d",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "ohViS2B6RR",
+          "terminal": "L"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 14.5
+      },
+      "8Xp1GdiuPw": {
+        "id": "8Xp1GdiuPw",
+        "de": {
+          "nodo": "2bbRdRPGo6",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "ohViS2B6RR",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 9
+      },
+      "wcL24SeAep": {
+        "id": "wcL24SeAep",
+        "de": {
+          "nodo": "XPTVBRui3d",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "5arpoxRoMV",
+          "terminal": "L"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 4.5
+      },
+      "Awy6_tigsq": {
+        "id": "Awy6_tigsq",
+        "de": {
+          "nodo": "xOTl4XkBc8",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "5arpoxRoMV",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 4.5
+      },
+      "zz0B5bQrTT": {
+        "id": "zz0B5bQrTT",
+        "de": {
+          "nodo": "VCqUDlz1Bg",
+          "terminal": "1"
+        },
+        "a": {
+          "nodo": "gG8vNlD8yN",
+          "terminal": "L"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 2.5
+      },
+      "Qp0WZke5dc": {
+        "id": "Qp0WZke5dc",
+        "de": {
+          "nodo": "QnB2BbBbGj",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "gG8vNlD8yN",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 2
+      },
+      "TRGrztv52Z": {
+        "id": "TRGrztv52Z",
+        "de": {
+          "nodo": "nDh1lW6DXW",
+          "terminal": "1"
+        },
+        "a": {
+          "nodo": "7UnHm75mwI",
+          "terminal": "L"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 3
+      },
+      "zzZ5PtRogs": {
+        "id": "zzZ5PtRogs",
+        "de": {
+          "nodo": "DQld43R1en",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "7UnHm75mwI",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 2.5
+      },
+      "9vXUTUA9kP": {
+        "id": "9vXUTUA9kP",
+        "de": {
+          "nodo": "XPTVBRui3d",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "nVkcbZmQKm",
+          "terminal": "L"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 2.5
+      },
+      "kiqC2BRv23": {
+        "id": "kiqC2BRv23",
+        "de": {
+          "nodo": "drLjWtg3sl",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "nVkcbZmQKm",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 2.5
+      },
+      "WycjlP26LV": {
+        "id": "WycjlP26LV",
+        "de": {
+          "nodo": "ioPgBDrJvJ",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "3re6McGyF6",
+          "terminal": "L"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 4
+      },
+      "lMEY19SmRw": {
+        "id": "lMEY19SmRw",
+        "de": {
+          "nodo": "MG2oAKXuVq",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "3re6McGyF6",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 2.5
+      },
+      "bKHeO4VoXD": {
+        "id": "bKHeO4VoXD",
+        "de": {
+          "nodo": "ioPgBDrJvJ",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "t-ZWU7W_gI",
+          "terminal": "L"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 1.5
+      },
+      "GWbbfTytwB": {
+        "id": "GWbbfTytwB",
+        "de": {
+          "nodo": "PFLW6M78ei",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "t-ZWU7W_gI",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 2
+      },
+      "H-vept2o6x": {
+        "id": "H-vept2o6x",
+        "de": {
+          "nodo": "LG3qG0sA4L",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "PhZv2Jr5el",
+          "terminal": "L"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 2.5
+      },
+      "QjJdtjqJuk": {
+        "id": "QjJdtjqJuk",
+        "de": {
+          "nodo": "PFLW6M78ei",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "PhZv2Jr5el",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 2.5
+      },
+      "nV6oQadYJM": {
+        "id": "nV6oQadYJM",
+        "de": {
+          "nodo": "LG3qG0sA4L",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "NeFS6H8zMG",
+          "terminal": "L"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 2
+      },
+      "tOV766nTmq": {
+        "id": "tOV766nTmq",
+        "de": {
+          "nodo": "5pOnx3pLrK",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "NeFS6H8zMG",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 2
+      },
+      "Ib_fQgJfh5": {
+        "id": "Ib_fQgJfh5",
+        "de": {
+          "nodo": "pLUwxDRGFu",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "zvp8L-KAXD",
+          "terminal": "L"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 3.5
+      },
+      "U3DRxhNbJ-": {
+        "id": "U3DRxhNbJ-",
+        "de": {
+          "nodo": "IpWLtOHabU",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "zvp8L-KAXD",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 3
+      },
+      "_-FVALIgVA": {
+        "id": "_-FVALIgVA",
+        "de": {
+          "nodo": "XPTVBRui3d",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "MFHl_rt_97",
+          "terminal": "L"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 6.5
+      },
+      "pp8kd71TeA": {
+        "id": "pp8kd71TeA",
+        "de": {
+          "nodo": "2bbRdRPGo6",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "MFHl_rt_97",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 4.5
+      },
+      "6-dNnMbf2s": {
+        "id": "6-dNnMbf2s",
+        "de": {
+          "nodo": "pLUwxDRGFu",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "dee4g3yoPY",
+          "terminal": "L"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 4.5
+      },
+      "LHd1ZpApMN": {
+        "id": "LHd1ZpApMN",
+        "de": {
+          "nodo": "Qk5ut4fwnz",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "dee4g3yoPY",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 5
+      },
+      "HBPmlkCEza": {
+        "id": "HBPmlkCEza",
+        "de": {
+          "nodo": "Uh8Bee7IoD",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "xkH8lNZ2PO",
+          "terminal": "Ne"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 5
+      },
+      "fDJyoanHZI": {
+        "id": "fDJyoanHZI",
+        "de": {
+          "nodo": "bRiUI2jZtf",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "xkH8lNZ2PO",
+          "terminal": "Le"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 5
+      },
+      "olvKmNJvst": {
+        "id": "olvKmNJvst",
+        "de": {
+          "nodo": "Uh8Bee7IoD",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "ih9I3kTAxV",
+          "terminal": "Ne"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 5
+      },
+      "hCujr8Ynun": {
+        "id": "hCujr8Ynun",
+        "de": {
+          "nodo": "bRiUI2jZtf",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "ih9I3kTAxV",
+          "terminal": "Le"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 5
+      },
+      "cGRJfviZrx": {
+        "id": "cGRJfviZrx",
+        "de": {
+          "nodo": "1qzTb81YIv",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "2DepM1Cif_",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "zE9tB6DPfZ": {
+        "id": "zE9tB6DPfZ",
+        "de": {
+          "nodo": "MG2oAKXuVq",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "2DepM1Cif_",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "yt2CtkZlZi": {
+        "id": "yt2CtkZlZi",
+        "de": {
+          "nodo": "AuFGuT3no8",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "2DepM1Cif_",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "LCiJmSX6B5": {
+        "id": "LCiJmSX6B5",
+        "de": {
+          "nodo": "NFw7q1bRnf",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "Qe8R0vYg-k",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "OJBG5Oop4p": {
+        "id": "OJBG5Oop4p",
+        "de": {
+          "nodo": "PFLW6M78ei",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "Qe8R0vYg-k",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "LCLh5sgqX3": {
+        "id": "LCLh5sgqX3",
+        "de": {
+          "nodo": "Fo4EF9Kxbh",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "Qe8R0vYg-k",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "NuE3wyiZvR": {
+        "id": "NuE3wyiZvR",
+        "de": {
+          "nodo": "1n4ZVx0Ral",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "sNmKG2V7gm",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "EuRD35HRqO": {
+        "id": "EuRD35HRqO",
+        "de": {
+          "nodo": "2Vu0wiNm3d",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "sNmKG2V7gm",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "xnH2ftmYgj": {
+        "id": "xnH2ftmYgj",
+        "de": {
+          "nodo": "6KSY6qzkoU",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "sNmKG2V7gm",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "OR6PkhwanM": {
+        "id": "OR6PkhwanM",
+        "de": {
+          "nodo": "rQffLMSRJZ",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "7SrAH9tx2h",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "HzGAHERqBD": {
+        "id": "HzGAHERqBD",
+        "de": {
+          "nodo": "DQld43R1en",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "7SrAH9tx2h",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "txJDOmZlDQ": {
+        "id": "txJDOmZlDQ",
+        "de": {
+          "nodo": "78MLeaKgAF",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "7SrAH9tx2h",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "ntshVof4cK": {
+        "id": "ntshVof4cK",
+        "de": {
+          "nodo": "dzMYBiZZrK",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "6HxiamrNFy",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "kpL1U9oa9F": {
+        "id": "kpL1U9oa9F",
+        "de": {
+          "nodo": "howX7B89Rh",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "6HxiamrNFy",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "Il26SclK9h": {
+        "id": "Il26SclK9h",
+        "de": {
+          "nodo": "jk9RZd6vPo",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "6HxiamrNFy",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "LmQaiABZ3C": {
+        "id": "LmQaiABZ3C",
+        "de": {
+          "nodo": "z6D6gyAepN",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "4RHfSLEK6c",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "LrL0UnbdBQ": {
+        "id": "LrL0UnbdBQ",
+        "de": {
+          "nodo": "drLjWtg3sl",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "4RHfSLEK6c",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "qdTzGPDrM6": {
+        "id": "qdTzGPDrM6",
+        "de": {
+          "nodo": "8qSK84m72s",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "4RHfSLEK6c",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "3Z5JpHYJAn": {
+        "id": "3Z5JpHYJAn",
+        "de": {
+          "nodo": "1EFQTYHm8o",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "XqnRMc5DrF",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "IJVQ5wHG5d": {
+        "id": "IJVQ5wHG5d",
+        "de": {
+          "nodo": "xOTl4XkBc8",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "XqnRMc5DrF",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "I1B75BPelc": {
+        "id": "I1B75BPelc",
+        "de": {
+          "nodo": "xpM8qmoZjG",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "XqnRMc5DrF",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "u7Ida05sOL": {
+        "id": "u7Ida05sOL",
+        "de": {
+          "nodo": "7t6zV88n0i",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "ZyIFXEMFte",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "6ZD7pXDVEx": {
+        "id": "6ZD7pXDVEx",
+        "de": {
+          "nodo": "2bbRdRPGo6",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "ZyIFXEMFte",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "SY5VxjNFJo": {
+        "id": "SY5VxjNFJo",
+        "de": {
+          "nodo": "2bY92QBXKp",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "ZyIFXEMFte",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "wTB7A9p2o4": {
+        "id": "wTB7A9p2o4",
+        "de": {
+          "nodo": "kDNs8qMIXk",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "FhRBWcYDrU",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "oSpZ99ncSB": {
+        "id": "oSpZ99ncSB",
+        "de": {
+          "nodo": "QnB2BbBbGj",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "FhRBWcYDrU",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "Zr3aLkczpS": {
+        "id": "Zr3aLkczpS",
+        "de": {
+          "nodo": "ywl8CGPxlB",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "FhRBWcYDrU",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "73pvwDmR3z": {
+        "id": "73pvwDmR3z",
+        "de": {
+          "nodo": "AMYEjiQERj",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "VgCShBCkuj",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "cdfBzWl33q": {
+        "id": "cdfBzWl33q",
+        "de": {
+          "nodo": "5pOnx3pLrK",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "VgCShBCkuj",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "U8OtZLllG6": {
+        "id": "U8OtZLllG6",
+        "de": {
+          "nodo": "tKP2qvEoYO",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "VgCShBCkuj",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "EdGsRnoaPH": {
+        "id": "EdGsRnoaPH",
+        "de": {
+          "nodo": "TsrbAw9Aio",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "5SV6aFk39h",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "0e3Z8mFQIq": {
+        "id": "0e3Z8mFQIq",
+        "de": {
+          "nodo": "IpWLtOHabU",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "5SV6aFk39h",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "4ID63bRT5W": {
+        "id": "4ID63bRT5W",
+        "de": {
+          "nodo": "RS88WNA6i9",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "5SV6aFk39h",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "VpM1klNrne": {
+        "id": "VpM1klNrne",
+        "de": {
+          "nodo": "Dn8E1vUPB2",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "h8cc55Mfy7",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "Wa0uuYDAHJ": {
+        "id": "Wa0uuYDAHJ",
+        "de": {
+          "nodo": "lELHG2CZTL",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "h8cc55Mfy7",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "CnrXmZfL1H": {
+        "id": "CnrXmZfL1H",
+        "de": {
+          "nodo": "jTYRDHsRYJ",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "h8cc55Mfy7",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "cddrFymwB8": {
+        "id": "cddrFymwB8",
+        "de": {
+          "nodo": "k7zjZ1i3gZ",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "SYaxN0pLc2",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "6GQ9EbflMn": {
+        "id": "6GQ9EbflMn",
+        "de": {
+          "nodo": "Qk5ut4fwnz",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "SYaxN0pLc2",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "48i4ljZS6x": {
+        "id": "48i4ljZS6x",
+        "de": {
+          "nodo": "XPTVBRui3d",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "--GcMSByR7",
+          "terminal": "1"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 0.2
+      },
+      "btNB6Wauyb": {
+        "id": "btNB6Wauyb",
+        "de": {
+          "nodo": "ioPgBDrJvJ",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "3hVKTzCQt3",
+          "terminal": "1"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 0.2
+      },
+      "ERtKTXk5Pm": {
+        "id": "ERtKTXk5Pm",
+        "de": {
+          "nodo": "LG3qG0sA4L",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "aZDS48-Uj0",
+          "terminal": "1"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 0.2
+      },
+      "db9yo5miBk": {
+        "id": "db9yo5miBk",
+        "de": {
+          "nodo": "pLUwxDRGFu",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "nXpQ6JnYj4",
+          "terminal": "1"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 0.2
+      },
+      "OSEASQ9JWL": {
+        "id": "OSEASQ9JWL",
+        "de": {
+          "nodo": "Uh8Bee7IoD",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "IQAdlek7ep",
+          "terminal": "Ns"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      },
+      "WbpTGEbrkl": {
+        "id": "WbpTGEbrkl",
+        "de": {
+          "nodo": "bRiUI2jZtf",
+          "terminal": "X"
+        },
+        "a": {
+          "nodo": "IQAdlek7ep",
+          "terminal": "Ls"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 0.2
+      }
+    }
+  }
+}

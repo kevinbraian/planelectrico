@@ -70,3 +70,6 @@ node_modules/
 
 # Norma AEA (con copyright): no se versiona ni se publica
 docs/norma/*.pdf
+
+# Adjuntos del curso y fotos (fuera del repo: ../planelectrico-adjuntos/)
+docs/ejemplos/plano-facil/

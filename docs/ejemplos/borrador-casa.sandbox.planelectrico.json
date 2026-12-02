@@ -1,0 +1,1587 @@
+{
+  "app": "planelectrico",
+  "tipo": "sandbox",
+  "exportadoEn": "2026-10-05T05:51:40.614Z",
+  "aviso": "Ayuda de diseño. No reemplaza el proyecto ni la verificación de un profesional matriculado.",
+  "sandbox": {
+    "version": 1,
+    "id": "zLnYT4fHnY",
+    "nombre": "Borrador de la casa",
+    "opciones": {
+      "metodo": "embutida_B1",
+      "longitudPorDefectoM": 5
+    },
+    "nodos": {
+      "rfysYLZ2pA": {
+        "id": "rfysYLZ2pA",
+        "x": 4940,
+        "y": 60,
+        "tipo": "fuente",
+        "sistema": "monofasico",
+        "iccOrigenA": 3000,
+        "rbOhm": 1,
+        "nombre": "Acometida"
+      },
+      "arTzm2_-NW": {
+        "id": "arTzm2_-NW",
+        "x": 4940,
+        "y": 240,
+        "tipo": "jabalina",
+        "raOhm": 10
+      },
+      "MKzm_4AkH1": {
+        "id": "MKzm_4AkH1",
+        "x": 3960,
+        "y": 100,
+        "tipo": "pia",
+        "inA": 20,
+        "curva": "C",
+        "polos": 2,
+        "poderDeCorteA": 3000,
+        "claseLimitacion": 3,
+        "nombre": "Térmica"
+      },
+      "XqnRMc5DrF": {
+        "id": "XqnRMc5DrF",
+        "x": 2200,
+        "y": 100,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        },
+        "nombre": "Toma 1"
+      },
+      "FhRBWcYDrU": {
+        "id": "FhRBWcYDrU",
+        "x": 2760,
+        "y": 100,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        },
+        "nombre": "Toma 2"
+      },
+      "7SrAH9tx2h": {
+        "id": "7SrAH9tx2h",
+        "x": 2740,
+        "y": 1160,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        },
+        "nombre": "Toma 3"
+      },
+      "4RHfSLEK6c": {
+        "id": "4RHfSLEK6c",
+        "x": 2000,
+        "y": 1380,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        },
+        "nombre": "Toma 4"
+      },
+      "6HxiamrNFy": {
+        "id": "6HxiamrNFy",
+        "x": 2120,
+        "y": 1380,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        },
+        "nombre": "Toma 5"
+      },
+      "VgCShBCkuj": {
+        "id": "VgCShBCkuj",
+        "x": 3660,
+        "y": 1360,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        },
+        "nombre": "Toma 6"
+      },
+      "5SV6aFk39h": {
+        "id": "5SV6aFk39h",
+        "x": 4480,
+        "y": 1380,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        },
+        "nombre": "Toma 7"
+      },
+      "Qe8R0vYg-k": {
+        "id": "Qe8R0vYg-k",
+        "x": 3480,
+        "y": 860,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        },
+        "nombre": "Toma 8"
+      },
+      "SYaxN0pLc2": {
+        "id": "SYaxN0pLc2",
+        "x": 4500,
+        "y": 680,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        },
+        "nombre": "Toma 9"
+      },
+      "ZyIFXEMFte": {
+        "id": "ZyIFXEMFte",
+        "x": 1860,
+        "y": 0,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        },
+        "nombre": "Toma aire 1"
+      },
+      "KcSeW5mu2J": {
+        "id": "KcSeW5mu2J",
+        "x": 1980,
+        "y": 120,
+        "tipo": "artefacto",
+        "potencia": {
+          "valor": 1350,
+          "unidad": "W",
+          "fp": 0.9
+        },
+        "claseAislacion": "I",
+        "catalogoId": "aire-3000",
+        "nombre": "Aire 1",
+        "enchufadoEn": "ZyIFXEMFte"
+      },
+      "2DepM1Cif_": {
+        "id": "2DepM1Cif_",
+        "x": 3780,
+        "y": 260,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        },
+        "nombre": "Toma aire 2"
+      },
+      "L09m-p1NDq": {
+        "id": "L09m-p1NDq",
+        "x": 3900,
+        "y": 380,
+        "tipo": "artefacto",
+        "potencia": {
+          "valor": 1350,
+          "unidad": "W",
+          "fp": 0.9
+        },
+        "claseAislacion": "I",
+        "catalogoId": "aire-3000",
+        "nombre": "Aire 2",
+        "enchufadoEn": "2DepM1Cif_"
+      },
+      "sNmKG2V7gm": {
+        "id": "sNmKG2V7gm",
+        "x": 3060,
+        "y": 920,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        },
+        "nombre": "Toma aire 3"
+      },
+      "d90XEyXqnb": {
+        "id": "d90XEyXqnb",
+        "x": 3180,
+        "y": 1040,
+        "tipo": "artefacto",
+        "potencia": {
+          "valor": 1350,
+          "unidad": "W",
+          "fp": 0.9
+        },
+        "claseAislacion": "I",
+        "catalogoId": "aire-3000",
+        "nombre": "Aire 3",
+        "enchufadoEn": "sNmKG2V7gm"
+      },
+      "h8cc55Mfy7": {
+        "id": "h8cc55Mfy7",
+        "x": 4840,
+        "y": 1100,
+        "tipo": "toma",
+        "tomas": {
+          "cantidad": 1,
+          "corrienteA": 10
+        },
+        "nombre": "Toma aire 4"
+      },
+      "zWjreMWg3i": {
+        "id": "zWjreMWg3i",
+        "x": 4960,
+        "y": 1220,
+        "tipo": "artefacto",
+        "potencia": {
+          "valor": 1350,
+          "unidad": "W",
+          "fp": 0.9
+        },
+        "claseAislacion": "I",
+        "catalogoId": "aire-3000",
+        "nombre": "Aire 4",
+        "enchufadoEn": "h8cc55Mfy7"
+      },
+      "ewLvV0ymS9": {
+        "id": "ewLvV0ymS9",
+        "x": 2400,
+        "y": 140,
+        "tipo": "regleta",
+        "capacidadMax": {
+          "corrienteA": 10
+        },
+        "nombre": "Zapatilla 1",
+        "enchufadoEn": "XqnRMc5DrF"
+      },
+      "docRwKMd0-": {
+        "id": "docRwKMd0-",
+        "x": 2480,
+        "y": 300,
+        "tipo": "regleta",
+        "capacidadMax": {
+          "corrienteA": 10
+        },
+        "nombre": "Zapatilla 2",
+        "enchufadoEn": "XqnRMc5DrF"
+      },
+      "s6FyPyLhja": {
+        "id": "s6FyPyLhja",
+        "x": 2920,
+        "y": 1100,
+        "tipo": "regleta",
+        "capacidadMax": {
+          "corrienteA": 10
+        },
+        "nombre": "Zapatilla 3",
+        "enchufadoEn": "7SrAH9tx2h"
+      },
+      "ncm3fwsduc": {
+        "id": "ncm3fwsduc",
+        "x": 3820,
+        "y": 40,
+        "tipo": "regleta",
+        "capacidadMax": {
+          "corrienteA": 10
+        },
+        "nombre": "Zapatilla 4",
+        "enchufadoEn": "2DepM1Cif_"
+      },
+      "KiiP-9Amzn": {
+        "id": "KiiP-9Amzn",
+        "x": 4140,
+        "y": 120,
+        "tipo": "regleta",
+        "capacidadMax": {
+          "corrienteA": 10
+        },
+        "nombre": "Zapatilla 5",
+        "enchufadoEn": "2DepM1Cif_"
+      },
+      "THDjUYsVcQ": {
+        "id": "THDjUYsVcQ",
+        "x": 4660,
+        "y": 740,
+        "tipo": "regleta",
+        "capacidadMax": {
+          "corrienteA": 10
+        },
+        "nombre": "Zapatilla 6",
+        "enchufadoEn": "SYaxN0pLc2"
+      },
+      "oKAf3fbwdx": {
+        "id": "oKAf3fbwdx",
+        "x": 3780,
+        "y": 1340,
+        "tipo": "regleta",
+        "capacidadMax": {
+          "corrienteA": 10
+        },
+        "nombre": "Zapatilla 7",
+        "enchufadoEn": "VgCShBCkuj"
+      },
+      "q3Bu4JdENL": {
+        "id": "q3Bu4JdENL",
+        "x": 3640,
+        "y": 740,
+        "tipo": "artefacto",
+        "potencia": {
+          "valor": 150,
+          "unidad": "W",
+          "fp": 0.8
+        },
+        "claseAislacion": "I",
+        "catalogoId": "heladera",
+        "nombre": "Heladera 1",
+        "enchufadoEn": "Qe8R0vYg-k"
+      },
+      "pZBBsHf3PG": {
+        "id": "pZBBsHf3PG",
+        "x": 3880,
+        "y": 1100,
+        "tipo": "artefacto",
+        "potencia": {
+          "valor": 150,
+          "unidad": "W",
+          "fp": 0.8
+        },
+        "claseAislacion": "I",
+        "catalogoId": "heladera",
+        "nombre": "Heladera 2",
+        "enchufadoEn": "VgCShBCkuj"
+      },
+      "BDUMuJaMgp": {
+        "id": "BDUMuJaMgp",
+        "x": 2340,
+        "y": 1320,
+        "tipo": "artefacto",
+        "potencia": {
+          "valor": 1800,
+          "unidad": "W"
+        },
+        "claseAislacion": "I",
+        "catalogoId": "horno-electrico",
+        "nombre": "Horno eléctrico",
+        "enchufadoEn": "6HxiamrNFy"
+      },
+      "78cqZ0TTlY": {
+        "id": "78cqZ0TTlY",
+        "x": 3060,
+        "y": 1120,
+        "tipo": "artefacto",
+        "potencia": {
+          "valor": 300,
+          "unidad": "W"
+        },
+        "claseAislacion": "I",
+        "catalogoId": "pc",
+        "nombre": "Computadora",
+        "enchufadoEn": "s6FyPyLhja"
+      },
+      "VCqUDlz1Bg": {
+        "id": "VCqUDlz1Bg",
+        "x": 2900,
+        "y": 500,
+        "tipo": "interruptor",
+        "nombre": "Interruptor 1"
+      },
+      "nDh1lW6DXW": {
+        "id": "nDh1lW6DXW",
+        "x": 2900,
+        "y": 680,
+        "tipo": "interruptor",
+        "nombre": "Interruptor 2"
+      },
+      "--GcMSByR7": {
+        "id": "--GcMSByR7",
+        "x": 2500,
+        "y": 1320,
+        "tipo": "interruptor",
+        "nombre": "Interruptor 3"
+      },
+      "3hVKTzCQt3": {
+        "id": "3hVKTzCQt3",
+        "x": 3340,
+        "y": 680,
+        "tipo": "interruptor",
+        "nombre": "Interruptor 4"
+      },
+      "cxyZ2S77s8": {
+        "id": "cxyZ2S77s8",
+        "x": 3920,
+        "y": 600,
+        "tipo": "interruptor",
+        "nombre": "Interruptor 5"
+      },
+      "aZDS48-Uj0": {
+        "id": "aZDS48-Uj0",
+        "x": 3740,
+        "y": 1160,
+        "tipo": "interruptor",
+        "nombre": "Interruptor 6"
+      },
+      "nXpQ6JnYj4": {
+        "id": "nXpQ6JnYj4",
+        "x": 4880,
+        "y": 700,
+        "tipo": "interruptor",
+        "nombre": "Interruptor 7"
+      },
+      "ohViS2B6RR": {
+        "id": "ohViS2B6RR",
+        "x": 400,
+        "y": 180,
+        "tipo": "lampara",
+        "potencia": {
+          "valor": 12,
+          "unidad": "W"
+        },
+        "masaMetalica": false,
+        "nombre": "Luz 1"
+      },
+      "5arpoxRoMV": {
+        "id": "5arpoxRoMV",
+        "x": 2060,
+        "y": 640,
+        "tipo": "lampara",
+        "potencia": {
+          "valor": 12,
+          "unidad": "W"
+        },
+        "masaMetalica": false,
+        "nombre": "Luz 2"
+      },
+      "gG8vNlD8yN": {
+        "id": "gG8vNlD8yN",
+        "x": 2760,
+        "y": 300,
+        "tipo": "lampara",
+        "potencia": {
+          "valor": 12,
+          "unidad": "W"
+        },
+        "masaMetalica": false,
+        "nombre": "Luz 3"
+      },
+      "7UnHm75mwI": {
+        "id": "7UnHm75mwI",
+        "x": 2760,
+        "y": 900,
+        "tipo": "lampara",
+        "potencia": {
+          "valor": 12,
+          "unidad": "W"
+        },
+        "masaMetalica": false,
+        "nombre": "Luz 4"
+      },
+      "nVkcbZmQKm": {
+        "id": "nVkcbZmQKm",
+        "x": 1820,
+        "y": 1240,
+        "tipo": "lampara",
+        "potencia": {
+          "valor": 12,
+          "unidad": "W"
+        },
+        "masaMetalica": false,
+        "nombre": "Luz 5"
+      },
+      "3re6McGyF6": {
+        "id": "3re6McGyF6",
+        "x": 3520,
+        "y": 300,
+        "tipo": "lampara",
+        "potencia": {
+          "valor": 12,
+          "unidad": "W"
+        },
+        "masaMetalica": false,
+        "nombre": "Luz 6"
+      },
+      "t-ZWU7W_gI": {
+        "id": "t-ZWU7W_gI",
+        "x": 3780,
+        "y": 740,
+        "tipo": "lampara",
+        "potencia": {
+          "valor": 12,
+          "unidad": "W"
+        },
+        "masaMetalica": false,
+        "nombre": "Luz 7"
+      },
+      "PhZv2Jr5el": {
+        "id": "PhZv2Jr5el",
+        "x": 3680,
+        "y": 920,
+        "tipo": "lampara",
+        "potencia": {
+          "valor": 12,
+          "unidad": "W"
+        },
+        "masaMetalica": false,
+        "nombre": "Luz 8"
+      },
+      "NeFS6H8zMG": {
+        "id": "NeFS6H8zMG",
+        "x": 3580,
+        "y": 1220,
+        "tipo": "lampara",
+        "potencia": {
+          "valor": 12,
+          "unidad": "W"
+        },
+        "masaMetalica": false,
+        "nombre": "Luz 9"
+      },
+      "zvp8L-KAXD": {
+        "id": "zvp8L-KAXD",
+        "x": 4440,
+        "y": 1040,
+        "tipo": "lampara",
+        "potencia": {
+          "valor": 12,
+          "unidad": "W"
+        },
+        "masaMetalica": false,
+        "nombre": "Luz 10"
+      },
+      "MFHl_rt_97": {
+        "id": "MFHl_rt_97",
+        "x": 1680,
+        "y": 540,
+        "tipo": "lampara",
+        "potencia": {
+          "valor": 18,
+          "unidad": "W"
+        },
+        "masaMetalica": false,
+        "nombre": "Tubo"
+      },
+      "dee4g3yoPY": {
+        "id": "dee4g3yoPY",
+        "x": 5140,
+        "y": 280,
+        "tipo": "lampara",
+        "potencia": {
+          "valor": 12,
+          "unidad": "W"
+        },
+        "masaMetalica": false,
+        "nombre": "Luz exterior"
+      }
+    },
+    "conductores": {
+      "kYxQSz3Vpy": {
+        "id": "kYxQSz3Vpy",
+        "de": {
+          "nodo": "rfysYLZ2pA",
+          "terminal": "L"
+        },
+        "a": {
+          "nodo": "MKzm_4AkH1",
+          "terminal": "Le"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 6
+      },
+      "BInRTAaYaF": {
+        "id": "BInRTAaYaF",
+        "de": {
+          "nodo": "rfysYLZ2pA",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "MKzm_4AkH1",
+          "terminal": "Ne"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 6
+      },
+      "0E8RYPBPxY": {
+        "id": "0E8RYPBPxY",
+        "de": {
+          "nodo": "MKzm_4AkH1",
+          "terminal": "Ls"
+        },
+        "a": {
+          "nodo": "2DepM1Cif_",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 2.5
+      },
+      "7Y2IIeMtMR": {
+        "id": "7Y2IIeMtMR",
+        "de": {
+          "nodo": "MKzm_4AkH1",
+          "terminal": "Ns"
+        },
+        "a": {
+          "nodo": "2DepM1Cif_",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 2.5
+      },
+      "7nlCR3So_A": {
+        "id": "7nlCR3So_A",
+        "de": {
+          "nodo": "arTzm2_-NW",
+          "terminal": "PE"
+        },
+        "a": {
+          "nodo": "2DepM1Cif_",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 7
+      },
+      "ITFxh-MeOm": {
+        "id": "ITFxh-MeOm",
+        "de": {
+          "nodo": "2DepM1Cif_",
+          "terminal": "L"
+        },
+        "a": {
+          "nodo": "Qe8R0vYg-k",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 5.5
+      },
+      "bBOns87zCX": {
+        "id": "bBOns87zCX",
+        "de": {
+          "nodo": "2DepM1Cif_",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "Qe8R0vYg-k",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 5.5
+      },
+      "GJevkw27wW": {
+        "id": "GJevkw27wW",
+        "de": {
+          "nodo": "2DepM1Cif_",
+          "terminal": "PE"
+        },
+        "a": {
+          "nodo": "Qe8R0vYg-k",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 5.5
+      },
+      "Pbz_dpadyc": {
+        "id": "Pbz_dpadyc",
+        "de": {
+          "nodo": "Qe8R0vYg-k",
+          "terminal": "L"
+        },
+        "a": {
+          "nodo": "sNmKG2V7gm",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 3.5
+      },
+      "FjiqjmTpGK": {
+        "id": "FjiqjmTpGK",
+        "de": {
+          "nodo": "Qe8R0vYg-k",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "sNmKG2V7gm",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 3.5
+      },
+      "yUlyClcaAi": {
+        "id": "yUlyClcaAi",
+        "de": {
+          "nodo": "Qe8R0vYg-k",
+          "terminal": "PE"
+        },
+        "a": {
+          "nodo": "sNmKG2V7gm",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 3.5
+      },
+      "v7_8sY1gPp": {
+        "id": "v7_8sY1gPp",
+        "de": {
+          "nodo": "sNmKG2V7gm",
+          "terminal": "L"
+        },
+        "a": {
+          "nodo": "7SrAH9tx2h",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 4
+      },
+      "Fei9X_QO7W": {
+        "id": "Fei9X_QO7W",
+        "de": {
+          "nodo": "sNmKG2V7gm",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "7SrAH9tx2h",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 4
+      },
+      "7tCG1-TTjE": {
+        "id": "7tCG1-TTjE",
+        "de": {
+          "nodo": "sNmKG2V7gm",
+          "terminal": "PE"
+        },
+        "a": {
+          "nodo": "7SrAH9tx2h",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 4
+      },
+      "TcnZ5Do1UU": {
+        "id": "TcnZ5Do1UU",
+        "de": {
+          "nodo": "7SrAH9tx2h",
+          "terminal": "L"
+        },
+        "a": {
+          "nodo": "6HxiamrNFy",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 5
+      },
+      "1R0yJvVEMB": {
+        "id": "1R0yJvVEMB",
+        "de": {
+          "nodo": "7SrAH9tx2h",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "6HxiamrNFy",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 5
+      },
+      "juMIzBBSXS": {
+        "id": "juMIzBBSXS",
+        "de": {
+          "nodo": "7SrAH9tx2h",
+          "terminal": "PE"
+        },
+        "a": {
+          "nodo": "6HxiamrNFy",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 5
+      },
+      "47J_bzgmNz": {
+        "id": "47J_bzgmNz",
+        "de": {
+          "nodo": "6HxiamrNFy",
+          "terminal": "L"
+        },
+        "a": {
+          "nodo": "4RHfSLEK6c",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 1.5
+      },
+      "ruEqHKiP-c": {
+        "id": "ruEqHKiP-c",
+        "de": {
+          "nodo": "6HxiamrNFy",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "4RHfSLEK6c",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 1.5
+      },
+      "_xkcsvO-5A": {
+        "id": "_xkcsvO-5A",
+        "de": {
+          "nodo": "6HxiamrNFy",
+          "terminal": "PE"
+        },
+        "a": {
+          "nodo": "4RHfSLEK6c",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 1.5
+      },
+      "pcITHFlRUt": {
+        "id": "pcITHFlRUt",
+        "de": {
+          "nodo": "4RHfSLEK6c",
+          "terminal": "L"
+        },
+        "a": {
+          "nodo": "XqnRMc5DrF",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 8.5
+      },
+      "NoqnvvWpFC": {
+        "id": "NoqnvvWpFC",
+        "de": {
+          "nodo": "4RHfSLEK6c",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "XqnRMc5DrF",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 8.5
+      },
+      "uQ5-U_AgHt": {
+        "id": "uQ5-U_AgHt",
+        "de": {
+          "nodo": "4RHfSLEK6c",
+          "terminal": "PE"
+        },
+        "a": {
+          "nodo": "XqnRMc5DrF",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 8.5
+      },
+      "XKVqQYH4XV": {
+        "id": "XKVqQYH4XV",
+        "de": {
+          "nodo": "XqnRMc5DrF",
+          "terminal": "L"
+        },
+        "a": {
+          "nodo": "ZyIFXEMFte",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 3
+      },
+      "OA4jjO4bkh": {
+        "id": "OA4jjO4bkh",
+        "de": {
+          "nodo": "XqnRMc5DrF",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "ZyIFXEMFte",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 3
+      },
+      "P0_3Ow4xtB": {
+        "id": "P0_3Ow4xtB",
+        "de": {
+          "nodo": "XqnRMc5DrF",
+          "terminal": "PE"
+        },
+        "a": {
+          "nodo": "ZyIFXEMFte",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 3
+      },
+      "lM89uE-nuq": {
+        "id": "lM89uE-nuq",
+        "de": {
+          "nodo": "ZyIFXEMFte",
+          "terminal": "L"
+        },
+        "a": {
+          "nodo": "FhRBWcYDrU",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 6
+      },
+      "QaUzny_tX2": {
+        "id": "QaUzny_tX2",
+        "de": {
+          "nodo": "ZyIFXEMFte",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "FhRBWcYDrU",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 6
+      },
+      "BqaYSFl91M": {
+        "id": "BqaYSFl91M",
+        "de": {
+          "nodo": "ZyIFXEMFte",
+          "terminal": "PE"
+        },
+        "a": {
+          "nodo": "FhRBWcYDrU",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 6
+      },
+      "OdZdwOhLpI": {
+        "id": "OdZdwOhLpI",
+        "de": {
+          "nodo": "FhRBWcYDrU",
+          "terminal": "L"
+        },
+        "a": {
+          "nodo": "VgCShBCkuj",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 12
+      },
+      "_0lsaohoCt": {
+        "id": "_0lsaohoCt",
+        "de": {
+          "nodo": "FhRBWcYDrU",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "VgCShBCkuj",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 12
+      },
+      "rCDOMBEfFv": {
+        "id": "rCDOMBEfFv",
+        "de": {
+          "nodo": "FhRBWcYDrU",
+          "terminal": "PE"
+        },
+        "a": {
+          "nodo": "VgCShBCkuj",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 12
+      },
+      "zH-Ij038v6": {
+        "id": "zH-Ij038v6",
+        "de": {
+          "nodo": "VgCShBCkuj",
+          "terminal": "L"
+        },
+        "a": {
+          "nodo": "5SV6aFk39h",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 5
+      },
+      "nHi_0F8Vxe": {
+        "id": "nHi_0F8Vxe",
+        "de": {
+          "nodo": "VgCShBCkuj",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "5SV6aFk39h",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 5
+      },
+      "UkWCvPHWDD": {
+        "id": "UkWCvPHWDD",
+        "de": {
+          "nodo": "VgCShBCkuj",
+          "terminal": "PE"
+        },
+        "a": {
+          "nodo": "5SV6aFk39h",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 5
+      },
+      "C25k9sIlC0": {
+        "id": "C25k9sIlC0",
+        "de": {
+          "nodo": "5SV6aFk39h",
+          "terminal": "L"
+        },
+        "a": {
+          "nodo": "h8cc55Mfy7",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 4
+      },
+      "wSr5Hv8k9g": {
+        "id": "wSr5Hv8k9g",
+        "de": {
+          "nodo": "5SV6aFk39h",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "h8cc55Mfy7",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 4
+      },
+      "XyNgQ0oB7F": {
+        "id": "XyNgQ0oB7F",
+        "de": {
+          "nodo": "5SV6aFk39h",
+          "terminal": "PE"
+        },
+        "a": {
+          "nodo": "h8cc55Mfy7",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 4
+      },
+      "Ah6BM9Hihc": {
+        "id": "Ah6BM9Hihc",
+        "de": {
+          "nodo": "h8cc55Mfy7",
+          "terminal": "L"
+        },
+        "a": {
+          "nodo": "SYaxN0pLc2",
+          "terminal": "L"
+        },
+        "funcion": "linea",
+        "seccionMm2": 2.5,
+        "longitudM": 5
+      },
+      "pMlj1csWwo": {
+        "id": "pMlj1csWwo",
+        "de": {
+          "nodo": "h8cc55Mfy7",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "SYaxN0pLc2",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 5
+      },
+      "6cw3RW05K0": {
+        "id": "6cw3RW05K0",
+        "de": {
+          "nodo": "h8cc55Mfy7",
+          "terminal": "PE"
+        },
+        "a": {
+          "nodo": "SYaxN0pLc2",
+          "terminal": "PE"
+        },
+        "funcion": "pe",
+        "seccionMm2": 2.5,
+        "longitudM": 5
+      },
+      "TbdVWYWHtG": {
+        "id": "TbdVWYWHtG",
+        "de": {
+          "nodo": "FhRBWcYDrU",
+          "terminal": "L"
+        },
+        "a": {
+          "nodo": "VCqUDlz1Bg",
+          "terminal": "C"
+        },
+        "funcion": "alimentacion_efecto",
+        "seccionMm2": 1,
+        "longitudM": 4
+      },
+      "dvYddoQh0F": {
+        "id": "dvYddoQh0F",
+        "de": {
+          "nodo": "sNmKG2V7gm",
+          "terminal": "L"
+        },
+        "a": {
+          "nodo": "nDh1lW6DXW",
+          "terminal": "C"
+        },
+        "funcion": "alimentacion_efecto",
+        "seccionMm2": 1,
+        "longitudM": 3
+      },
+      "yT1rjg1sEg": {
+        "id": "yT1rjg1sEg",
+        "de": {
+          "nodo": "4RHfSLEK6c",
+          "terminal": "L"
+        },
+        "a": {
+          "nodo": "--GcMSByR7",
+          "terminal": "C"
+        },
+        "funcion": "alimentacion_efecto",
+        "seccionMm2": 1,
+        "longitudM": 1.5
+      },
+      "hd_FviLGjf": {
+        "id": "hd_FviLGjf",
+        "de": {
+          "nodo": "Qe8R0vYg-k",
+          "terminal": "L"
+        },
+        "a": {
+          "nodo": "3hVKTzCQt3",
+          "terminal": "C"
+        },
+        "funcion": "alimentacion_efecto",
+        "seccionMm2": 1,
+        "longitudM": 2.5
+      },
+      "4xrwq69z_h": {
+        "id": "4xrwq69z_h",
+        "de": {
+          "nodo": "2DepM1Cif_",
+          "terminal": "L"
+        },
+        "a": {
+          "nodo": "cxyZ2S77s8",
+          "terminal": "C"
+        },
+        "funcion": "alimentacion_efecto",
+        "seccionMm2": 1,
+        "longitudM": 3.5
+      },
+      "x25JSc9Y5K": {
+        "id": "x25JSc9Y5K",
+        "de": {
+          "nodo": "VgCShBCkuj",
+          "terminal": "L"
+        },
+        "a": {
+          "nodo": "aZDS48-Uj0",
+          "terminal": "C"
+        },
+        "funcion": "alimentacion_efecto",
+        "seccionMm2": 1,
+        "longitudM": 2.5
+      },
+      "d_qt2j338I": {
+        "id": "d_qt2j338I",
+        "de": {
+          "nodo": "SYaxN0pLc2",
+          "terminal": "L"
+        },
+        "a": {
+          "nodo": "nXpQ6JnYj4",
+          "terminal": "C"
+        },
+        "funcion": "alimentacion_efecto",
+        "seccionMm2": 1,
+        "longitudM": 2
+      },
+      "0oNHj-kq2W": {
+        "id": "0oNHj-kq2W",
+        "de": {
+          "nodo": "--GcMSByR7",
+          "terminal": "1"
+        },
+        "a": {
+          "nodo": "ohViS2B6RR",
+          "terminal": "L"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 14.5
+      },
+      "8Xp1GdiuPw": {
+        "id": "8Xp1GdiuPw",
+        "de": {
+          "nodo": "ZyIFXEMFte",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "ohViS2B6RR",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 9
+      },
+      "wcL24SeAep": {
+        "id": "wcL24SeAep",
+        "de": {
+          "nodo": "--GcMSByR7",
+          "terminal": "1"
+        },
+        "a": {
+          "nodo": "5arpoxRoMV",
+          "terminal": "L"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 4.5
+      },
+      "Awy6_tigsq": {
+        "id": "Awy6_tigsq",
+        "de": {
+          "nodo": "XqnRMc5DrF",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "5arpoxRoMV",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 4.5
+      },
+      "zz0B5bQrTT": {
+        "id": "zz0B5bQrTT",
+        "de": {
+          "nodo": "VCqUDlz1Bg",
+          "terminal": "1"
+        },
+        "a": {
+          "nodo": "gG8vNlD8yN",
+          "terminal": "L"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 2.5
+      },
+      "Qp0WZke5dc": {
+        "id": "Qp0WZke5dc",
+        "de": {
+          "nodo": "FhRBWcYDrU",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "gG8vNlD8yN",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 2
+      },
+      "TRGrztv52Z": {
+        "id": "TRGrztv52Z",
+        "de": {
+          "nodo": "nDh1lW6DXW",
+          "terminal": "1"
+        },
+        "a": {
+          "nodo": "7UnHm75mwI",
+          "terminal": "L"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 3
+      },
+      "zzZ5PtRogs": {
+        "id": "zzZ5PtRogs",
+        "de": {
+          "nodo": "7SrAH9tx2h",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "7UnHm75mwI",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 2.5
+      },
+      "9vXUTUA9kP": {
+        "id": "9vXUTUA9kP",
+        "de": {
+          "nodo": "--GcMSByR7",
+          "terminal": "1"
+        },
+        "a": {
+          "nodo": "nVkcbZmQKm",
+          "terminal": "L"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 2.5
+      },
+      "kiqC2BRv23": {
+        "id": "kiqC2BRv23",
+        "de": {
+          "nodo": "4RHfSLEK6c",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "nVkcbZmQKm",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 2.5
+      },
+      "WycjlP26LV": {
+        "id": "WycjlP26LV",
+        "de": {
+          "nodo": "3hVKTzCQt3",
+          "terminal": "1"
+        },
+        "a": {
+          "nodo": "3re6McGyF6",
+          "terminal": "L"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 4
+      },
+      "lMEY19SmRw": {
+        "id": "lMEY19SmRw",
+        "de": {
+          "nodo": "2DepM1Cif_",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "3re6McGyF6",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 2.5
+      },
+      "bKHeO4VoXD": {
+        "id": "bKHeO4VoXD",
+        "de": {
+          "nodo": "3hVKTzCQt3",
+          "terminal": "1"
+        },
+        "a": {
+          "nodo": "t-ZWU7W_gI",
+          "terminal": "L"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 1.5
+      },
+      "GWbbfTytwB": {
+        "id": "GWbbfTytwB",
+        "de": {
+          "nodo": "Qe8R0vYg-k",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "t-ZWU7W_gI",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 2
+      },
+      "H-vept2o6x": {
+        "id": "H-vept2o6x",
+        "de": {
+          "nodo": "aZDS48-Uj0",
+          "terminal": "1"
+        },
+        "a": {
+          "nodo": "PhZv2Jr5el",
+          "terminal": "L"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 2.5
+      },
+      "QjJdtjqJuk": {
+        "id": "QjJdtjqJuk",
+        "de": {
+          "nodo": "Qe8R0vYg-k",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "PhZv2Jr5el",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 2.5
+      },
+      "nV6oQadYJM": {
+        "id": "nV6oQadYJM",
+        "de": {
+          "nodo": "aZDS48-Uj0",
+          "terminal": "1"
+        },
+        "a": {
+          "nodo": "NeFS6H8zMG",
+          "terminal": "L"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 2
+      },
+      "tOV766nTmq": {
+        "id": "tOV766nTmq",
+        "de": {
+          "nodo": "VgCShBCkuj",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "NeFS6H8zMG",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 2
+      },
+      "Ib_fQgJfh5": {
+        "id": "Ib_fQgJfh5",
+        "de": {
+          "nodo": "nXpQ6JnYj4",
+          "terminal": "1"
+        },
+        "a": {
+          "nodo": "zvp8L-KAXD",
+          "terminal": "L"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 3.5
+      },
+      "U3DRxhNbJ-": {
+        "id": "U3DRxhNbJ-",
+        "de": {
+          "nodo": "5SV6aFk39h",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "zvp8L-KAXD",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 3
+      },
+      "_-FVALIgVA": {
+        "id": "_-FVALIgVA",
+        "de": {
+          "nodo": "--GcMSByR7",
+          "terminal": "1"
+        },
+        "a": {
+          "nodo": "MFHl_rt_97",
+          "terminal": "L"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 6.5
+      },
+      "pp8kd71TeA": {
+        "id": "pp8kd71TeA",
+        "de": {
+          "nodo": "ZyIFXEMFte",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "MFHl_rt_97",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 4.5
+      },
+      "6-dNnMbf2s": {
+        "id": "6-dNnMbf2s",
+        "de": {
+          "nodo": "nXpQ6JnYj4",
+          "terminal": "1"
+        },
+        "a": {
+          "nodo": "dee4g3yoPY",
+          "terminal": "L"
+        },
+        "funcion": "retorno",
+        "seccionMm2": 1,
+        "longitudM": 4.5
+      },
+      "LHd1ZpApMN": {
+        "id": "LHd1ZpApMN",
+        "de": {
+          "nodo": "SYaxN0pLc2",
+          "terminal": "N"
+        },
+        "a": {
+          "nodo": "dee4g3yoPY",
+          "terminal": "N"
+        },
+        "funcion": "neutro",
+        "seccionMm2": 2.5,
+        "longitudM": 5
+      }
+    }
+  }
+}

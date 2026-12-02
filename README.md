@@ -17,7 +17,12 @@ Cargás los ambientes, el tablero y cada circuito con sus bocas y lo que tienen 
 - **Advertencias**: cada una con severidad, mensaje, cita de la norma y un clic que lleva al elemento.
 - **Biblioteca de plantillas**: punto y toma, combinación de dos puntos, cruzamiento, fotocélula, sensor de movimiento y automático de escalera. Se insertan en un circuito y se combinan con bocas ya cargadas.
 - **Catálogo de aparatos**: potencias orientativas editables y consumo mensual estimado.
+- **Sandbox**: un lienzo para armar un conexionado cable por cable (alimentación, protecciones, interruptores, lámparas, tomas) y probarlo. En modo Prueba se le da tensión, se accionan los interruptores y se provocan fallas a propósito: fase con neutro, fase a la carcasa, un cable cortado, polaridad invertida. La app muestra qué enciende, la corriente de cada cable, qué protección actúa y por qué. Las plantillas de la biblioteca se insertan como kits ya cableados, y cualquier circuito del proyecto se puede abrir en un sandbox para probarlo.
+- **Unifilar**: el diagrama del tablero (cabecera, diferenciales y cada circuito con su térmica, sus conductores, sus bocas y su demanda), generado de lo ya cargado. Marca los circuitos con errores o avisos y se descarga como SVG.
+- **Plano**: los ambientes como rectángulos a escala y, encima, cada tablero, boca e interruptor. Al soltar un símbolo en un ambiente pasa a ser de ese ambiente, y los puntos mínimos se actualizan en el momento.
 - **Proyectos**: se guardan en el navegador, con deshacer y rehacer, y se exportan e importan como JSON.
+
+> **La simulación del sandbox es didáctica.** Modela régimen permanente simplificado y cargas como resistencia equivalente, sin corrientes de arranque ni transitorios. Las curvas de las protecciones y la resistividad del cobre vienen de `client/src/dominio/fisica/modelo-fisico.json`, con valores todavía sin verificar contra sus normas. No es un cálculo certificado.
 
 ## Alcance de la verificación
 
@@ -87,6 +92,7 @@ client/src/
 │  ├─ calculo/     superficie, bocas, demanda y corrientes
 │  ├─ reglas/      una regla por archivo; validar(proyecto, norma) devuelve las advertencias
 │  ├─ plantillas/  circuitos prearmados como datos, y su inserción
+│  ├─ unifilar/    el diagrama unifilar como árbol, a partir del proyecto y del cálculo
 │  └─ catalogo/    aparatos y consumo
 ├─ estado/         store con deshacer, guardado automático, repositorio de proyectos
 ├─ shell/          barra de proyecto, pestañas, paleta, panel de advertencias
@@ -100,8 +106,6 @@ Los proyectos llevan un número de versión de formato (`esquema`); para cambiar
 
 ## Lo que viene
 
-- Diagrama unifilar generado desde el modelo.
-- Plano 2D para ubicar ambientes y elementos.
 - Caída de tensión, otros métodos de instalación y AEA 90364-7-771.
 - Cuentas, sincronización y memoria técnica en PDF.
 

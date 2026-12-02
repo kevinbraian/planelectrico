@@ -37,8 +37,8 @@ export const r07PuntosMinimos: Regla = {
             severidad: 'aviso',
             objetivo,
             referencia,
-            mensaje: `Falta el largo de "${a.nombre}": sus puntos mínimos se calculan por metro lineal.`,
-            sugerencia: 'Cargá el largo en la pestaña Ambientes.',
+            mensaje: `Falta el recorrido de "${a.nombre}": sus puntos mínimos se calculan por metro lineal.`,
+            sugerencia: 'Cargá el recorrido, en metros, en la pestaña Ambientes.',
           }),
         )
       }

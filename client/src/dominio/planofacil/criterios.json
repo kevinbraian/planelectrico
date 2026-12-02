@@ -1,0 +1,85 @@
+{
+  "_meta": {
+    "datosAl": "2026-11-16",
+    "nota": "Puntos de partida del Plano Fácil. NO salen de la AEA 90364-7-770: son alturas de montaje habituales y criterios de cómputo. Todos se pueden cambiar en cada plano."
+  },
+
+  "alturas": {
+    "fuente": "Hoja de referencias de un plano de instalación (ERSeP)",
+    "verificado": false,
+    "_nota": "Altura del punto sobre el piso terminado, en metros. La jabalina va a nivel del piso.",
+    "techoM": 2.5,
+    "porTipoM": {
+      "medidor": 0.75,
+      "tablero": 1.3,
+      "boca_pared": 2.2,
+      "toma": 0.3,
+      "interruptor": 1.1,
+      "jabalina": 0
+    }
+  },
+
+  "computo": {
+    "fuente": "Método de cómputo de materiales a mano",
+    "verificado": false,
+    "_nota": "El desperdicio se suma a los ductos y a los cables de los circuitos. El largo del rollo es para pasar los metros a rollos de caño corrugado.",
+    "desperdicio": 0.25,
+    "largoRolloM": 25
+  },
+
+  "ductos": {
+    "fuente": "Diámetros usados en el plano de ejemplo",
+    "verificado": false,
+    "diametrosMm": [16, 20, 22, 25, 32],
+    "porDefectoMm": 22,
+    "alimentacionMm": 25
+  },
+
+  "cables": {
+    "fuente": "Diámetro exterior típico de cables unipolares IRAM NM 247-3 (ex IRAM 2183), de catálogos de fabricantes",
+    "verificado": false,
+    "_nota": "Diámetro exterior aproximado por sección, en mm. Sirve para estimar cuánto ocupa cada cable dentro del caño.",
+    "diametroExteriorMm": { "1": 2.8, "1.5": 3.0, "2.5": 3.6, "4": 4.2, "6": 4.8, "10": 6.1, "16": 7.2 }
+  },
+
+  "canos": {
+    "fuente": "Diámetros interiores de caño corrugado de PVC, de catálogos de fabricantes; ocupación máxima habitual del 35 %",
+    "verificado": false,
+    "_nota": "Diámetro interior aproximado por diámetro nominal, en mm. La suma de las secciones de los cables no debería pasar de la ocupación máxima del área interior.",
+    "diametroInteriorMm": { "16": 11.5, "20": 14.5, "22": 16.5, "25": 18.5, "32": 24.5 },
+    "ocupacionMax": 0.35
+  },
+
+  "conductores": {
+    "fuente": "Secciones usadas en el plano de ejemplo",
+    "verificado": false,
+    "_nota": "Sección de la acometida (medidor a tablero) y sección mínima del conductor de protección (TT) cuando el circuito no trae la suya.",
+    "acometidaMm2": 4,
+    "tierraMinMm2": 2.5
+  },
+
+  "siluetas": {
+    "fuente": "Medidas habituales de artefactos sanitarios, electrodomésticos y muebles",
+    "verificado": false,
+    "_nota": "Ancho y largo en metros, para dibujarlos a escala.",
+    "medidasM": {
+      "inodoro": [0.4, 0.7],
+      "bidet": [0.37, 0.55],
+      "lavatorio": [0.5, 0.4],
+      "ducha": [0.8, 0.8],
+      "banera": [0.7, 1.6],
+      "pileta_cocina": [1.0, 0.5],
+      "cocina": [0.6, 0.6],
+      "heladera": [0.7, 0.7],
+      "lavarropas": [0.6, 0.6],
+      "cama_1_plaza": [0.9, 1.9],
+      "cama_2_plazas": [1.4, 1.9],
+      "mesa": [1.2, 0.8],
+      "silla": [0.45, 0.5],
+      "sillon_2": [1.5, 0.85],
+      "computadora": [1.2, 0.6],
+      "puerta": [0.8, 0.8],
+      "rectangulo": [1.0, 1.0]
+    }
+  }
+}

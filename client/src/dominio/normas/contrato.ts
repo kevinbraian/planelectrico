@@ -6,6 +6,10 @@
 export type Referencia =
   | { origen: 'norma'; norma: string; clausula?: string; tabla?: string; pagina?: number }
   | { origen: 'producto'; detalle: string }
+  /** Decisión de la app, sin respaldo en la norma. */
+  | { origen: 'criterio'; detalle: string }
+  /** Dato de otra norma o de la física, que no sale de la norma del proyecto. */
+  | { origen: 'tecnica'; fuente: string; verificado: boolean }
 
 /** Un valor normativo con la cita de donde sale. */
 export interface Citado<T> {
@@ -131,6 +135,21 @@ export interface Normativa {
   sensibilidadDiferencialMaxMa(): Citado<number>
   refCoordinacion(): Referencia
 
+  /** Esquema de conexión a tierra exigido y máximo de la puesta a tierra de protección. */
+  esquemaDeTierra(): Citado<{ esquema: string; raMaxOhm: number }>
+  tensionLimiteDeContactoV(): Citado<number>
+  /** Máxima corriente presunta de cortocircuito en el origen que cubre la norma. */
+  iccMaxEnElOrigenA(): Citado<number>
+  /** La corriente de cortocircuito que la norma usa en su ejemplo de cálculo: sirve de arranque, no es un valor típico. */
+  iccDeEjemploA(): Citado<number>
+  /** Factor k de la verificación k² · S² ≥ I² · t, con las temperaturas para las que vale. */
+  kDeConductor(): Citado<{ k: number; temperaturaInicialC: number; temperaturaFinalC: number }>
+  refPoderDeCorte(): Referencia
+  /** I²t máximo orientativo que deja pasar una térmica. undefined si la norma no lo tabula para ese aparato. */
+  energiaPasanteMaxA2s(q: { inA: number; poderDeCorteA: number; clase: number; curva: string }): Citado<number> | undefined
+  /** Identificación por color: claves de color ('castano', 'celeste'…), no tintas. */
+  coloresDeConductores(): Citado<Record<'L1' | 'L2' | 'L3' | 'N' | 'PE', string>>
+
   /** Bloques de datos y si una persona los verificó contra el documento. */
   verificacion(): BloqueVerificacion[]
 }
@@ -138,6 +157,8 @@ export interface Normativa {
 /** "AEA 90364-7-770 · 770.7.3 · Tabla 770.7.I · p. 14" */
 export function citar(ref: Referencia): string {
   if (ref.origen === 'producto') return ref.detalle
+  if (ref.origen === 'criterio') return `Criterio de la app · ${ref.detalle}`
+  if (ref.origen === 'tecnica') return ref.verificado ? ref.fuente : `${ref.fuente} · valor sin verificar`
   const partes = [ref.norma]
   if (ref.clausula) partes.push(ref.clausula)
   if (ref.tabla) partes.push(`Tabla ${ref.tabla}`)

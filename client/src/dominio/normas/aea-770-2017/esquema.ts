@@ -188,6 +188,45 @@ export const esquemaAea770 = z
       diferencial: z.strictObject({ ref, sensibilidadMaMax: z.number().positive(), nota: z.string().optional() }),
       calibresPIAcomerciales: z.array(z.number().positive()).min(1),
     }),
+
+    puestaATierra: z.strictObject({
+      ...bloque,
+      esquema: z.string(),
+      raMaxOhm: z.number().positive(),
+      tensionLimiteContacto: z.strictObject({ ref, V: z.number().positive() }),
+    }),
+
+    cortocircuito: z.strictObject({
+      ...bloque,
+      iccMaxOrigenA: z.strictObject({ ref, valor: z.number().positive() }),
+      iccDeEjemploA: z.strictObject({ ref, valor: z.number().positive() }),
+      k: z.strictObject({
+        ref,
+        _nota: z.string().optional(),
+        cobrePVC: z.number().positive(),
+        temperaturaInicialC: z.number(),
+        temperaturaFinalC: z.number(),
+      }),
+      poderDeCorte: z.strictObject({ ref }),
+      energiaPasanteMaxA2s: z.strictObject({
+        ref,
+        _nota: z.string().optional(),
+        tablas: z.array(
+          z.strictObject({
+            tabla: z.string(),
+            inMayorQueA: z.number().nonnegative(),
+            inHastaA: z.number().positive(),
+            /** Poder de corte → clase de limitación → curva → I²t máximo. */
+            porPoderDeCorteA: z.record(z.string(), z.record(z.string(), z.record(z.string(), z.number().positive()))),
+          }),
+        ),
+      }),
+    }),
+
+    identificacionConductores: z.strictObject({
+      ...bloque,
+      colores: z.strictObject({ L1: z.string(), L2: z.string(), L3: z.string(), N: z.string(), PE: z.string() }),
+    }),
   })
   .superRefine((d, ctx) => {
     const grados = new Set(d.gradosElectrificacion.items.map((g) => g.id))

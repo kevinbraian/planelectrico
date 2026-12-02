@@ -7,6 +7,8 @@ export type Severidad = 'error' | 'aviso' | 'info'
 export interface Objetivo {
   tipo: 'proyecto' | 'ambiente' | 'tablero' | 'circuito' | 'elemento'
   id: Id
+  /** Dónde está el objetivo, cuando se sabe: hoy lo completa la verificación de diseño del sandbox. */
+  ambienteId?: Id
 }
 
 export interface Advertencia {

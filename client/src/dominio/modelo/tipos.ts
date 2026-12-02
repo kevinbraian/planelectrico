@@ -1,5 +1,7 @@
 import type { ArtefactoCatalogo } from '../catalogo/tipos'
+import type { PlanoFacil } from '../planofacil/tipos'
 import type { PlantillaCircuito } from '../plantillas/tipos'
+import type { Sandbox } from '../sandbox/tipos'
 
 /**
  * Modelo de una instalación. Colecciones normalizadas por id: los hijos
@@ -9,7 +11,7 @@ import type { PlantillaCircuito } from '../plantillas/tipos'
 
 export type Id = string
 
-export const ESQUEMA_ACTUAL = 1
+export const ESQUEMA_ACTUAL = 3
 
 export interface Proyecto {
   /** Versión del formato de archivo; ver migraciones.ts. */
@@ -38,6 +40,10 @@ export interface Proyecto {
   grupos: Record<Id, GrupoPlantilla>
   plantillasPropias: Record<string, PlantillaCircuito>
   catalogoPropio: Record<Id, ArtefactoCatalogo>
+  /** Lienzos de conexionado para armar y probar circuitos. */
+  sandboxes: Record<Id, Sandbox>
+  /** El plano para contar materiales. Falta hasta que se lo empieza. */
+  planoFacil?: PlanoFacil
 }
 
 export interface Planta {
@@ -59,8 +65,14 @@ export interface Ambiente {
   cerramiento: Cerramiento
   /** Pasillos, balcones y escaleras: los puntos mínimos van por metro lineal. */
   largoM?: number
-  /** Reservado para el plano 2D. */
-  geometria?: { puntos: [number, number][] }
+  /**
+   * Su rectángulo en el plano del proyecto, en metros (ver ambientes.ts). Con
+   * ancho y largo, la superficie se calcula y `superficieM2` deja de usarse.
+   * `largoM` es el lado del rectángulo: no confundir con el `largoM` de arriba.
+   */
+  plano?: { x?: number; y?: number; anchoM?: number; largoM?: number }
+  /** Color del rectángulo. Si falta, se le asigna uno. */
+  color?: string
 }
 
 export interface Diferencial {
@@ -78,6 +90,8 @@ export interface Tablero {
   /** Árbol tablero principal → seccionales. */
   alimentadoDesdeTableroId?: Id
   ambienteId?: Id
+  /** Dónde está dibujado en el plano del proyecto, en metros (ver plano.ts). */
+  posicion?: { plantaId: Id; x: number; y: number }
   cabecera?: { tipo: 'PIA' | 'seccionador' | 'diferencial'; inA: number; polos: 2 | 4 }
   diferenciales: Diferencial[]
 }
@@ -122,7 +136,7 @@ interface ElementoBase {
   /** Si vino de una plantilla: a qué grupo pertenece y qué rol cumple. */
   grupoId?: Id
   rol?: string
-  /** Reservado para el plano 2D. */
+  /** Dónde está dibujado en el plano del proyecto, en metros (ver plano.ts). Solo se usa en bocas y mandos. */
   posicion?: { plantaId: Id; x: number; y: number }
 }
 

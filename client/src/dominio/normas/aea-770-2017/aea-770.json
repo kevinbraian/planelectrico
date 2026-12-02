@@ -270,5 +270,68 @@
       "nota": "Complementaria contra contacto directo; ver 770.15 para ubicación y coordinación."
     },
     "calibresPIAcomerciales": [6, 10, 16, 20, 25, 32, 40, 50, 63]
+  },
+
+  "puestaATierra": {
+    "ref": { "clausula": "770.3.2", "pagina": 6 },
+    "verificado": false,
+    "_control": "Agregado el 2026-10-05 a partir del texto extraído del PDF. Falta que una persona lo contraste.",
+    "_nota": "Esquema TT: la tierra de protección (Ra) es independiente de la tierra de servicio de la distribuidora (Rb). La norma no da valor para Rb.",
+    "esquema": "TT",
+    "raMaxOhm": 40,
+    "tensionLimiteContacto": { "ref": { "clausula": "770.14.3.2", "pagina": 44 }, "V": 24 }
+  },
+
+  "cortocircuito": {
+    "ref": { "clausula": "770.15.2.2", "pagina": 47 },
+    "verificado": false,
+    "_control": "Agregado el 2026-10-05 a partir del texto extraído del PDF. Las tablas 770-B.VIII y 770-B.IX se transcribieron del texto sin formato de la p. 72: falta contrastarlas a la vista.",
+    "_regla": "k² · S² >= I² · t. Con dispositivos limitadores o apertura en menos de 0,1 s, I²t es el dato del fabricante (770.15.2.2.3).",
+    "iccMaxOrigenA": { "ref": { "clausula": "770.1 b)", "pagina": 5 }, "valor": 10000 },
+    "iccDeEjemploA": { "ref": { "clausula": "770-B.2.3", "pagina": 73 }, "valor": 3000 },
+    "k": {
+      "ref": { "clausula": "770.15.2.2.3", "tabla": "770.15.II", "pagina": 48 },
+      "_nota": "Cables de línea de cobre con aislación de PVC, hasta 300 mm².",
+      "cobrePVC": 115,
+      "temperaturaInicialC": 70,
+      "temperaturaFinalC": 160
+    },
+    "poderDeCorte": { "ref": { "clausula": "770.15.2.2.2", "pagina": 47 } },
+    "energiaPasanteMaxA2s": {
+      "ref": { "clausula": "770-B.2.3", "pagina": 72 },
+      "_nota": "Valores orientativos de EN 60898-1. La clase 1 no tiene límite especificado. El ejemplo de la p. 73 (C16, 6 000 A, clase 3) cita la Tabla 770-B.IX pero usa 42 000, que es el valor de la 770-B.VIII.",
+      "tablas": [
+        {
+          "tabla": "770-B.VIII",
+          "inMayorQueA": 0,
+          "inHastaA": 16,
+          "porPoderDeCorteA": {
+            "3000":  { "2": { "B": 31000,  "C": 37000 },  "3": { "B": 15000, "C": 18000 } },
+            "4500":  { "2": { "B": 60000,  "C": 75000 },  "3": { "B": 25000, "C": 30000 } },
+            "6000":  { "2": { "B": 100000, "C": 120000 }, "3": { "B": 35000, "C": 42000 } },
+            "10000": { "2": { "B": 240000, "C": 290000 }, "3": { "B": 70000, "C": 84000 } }
+          }
+        },
+        {
+          "tabla": "770-B.IX",
+          "inMayorQueA": 16,
+          "inHastaA": 32,
+          "porPoderDeCorteA": {
+            "3000":  { "2": { "B": 40000,  "C": 50000 },  "3": { "B": 18000, "C": 22000 } },
+            "4500":  { "2": { "B": 80000,  "C": 100000 }, "3": { "B": 32000, "C": 39000 } },
+            "6000":  { "2": { "B": 130000, "C": 160000 }, "3": { "B": 45000, "C": 55000 } },
+            "10000": { "2": { "B": 310000, "C": 370000 }, "3": { "B": 90000, "C": 110000 } }
+          }
+        }
+      ]
+    }
+  },
+
+  "identificacionConductores": {
+    "ref": { "clausula": "770.10.3.8.5", "tabla": "770.10.XIII", "pagina": 34 },
+    "verificado": false,
+    "_control": "Agregado el 2026-10-05 a partir del texto extraído del PDF.",
+    "_nota": "Los retornos y demás conductores no pueden usar los colores de fase, neutro ni protección; la norma no les asigna uno.",
+    "colores": { "L1": "castano", "L2": "negro", "L3": "rojo", "N": "celeste", "PE": "verde_amarillo" }
   }
 }

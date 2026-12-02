@@ -1,3 +1,4 @@
+import { superficieAmbiente } from '../modelo/ambientes'
 import { circuitosOrdenados, esBoca, esCarga, esContenedor, esMando } from '../modelo/consultas'
 import type { Boca, Carga, Circuito, Contenedor, Id, Mando, Proyecto } from '../modelo/tipos'
 import type { Normativa } from '../normas/contrato'
@@ -184,9 +185,9 @@ export function calcular(p: Proyecto, norma: Normativa): Calculo {
   let semicubiertaM2 = 0
   let descubiertaM2 = 0
   for (const a of Object.values(p.ambientes)) {
-    if (a.cerramiento === 'cubierto') cubiertaM2 += a.superficieM2
-    else if (a.cerramiento === 'semicubierto') semicubiertaM2 += a.superficieM2
-    else descubiertaM2 += a.superficieM2
+    if (a.cerramiento === 'cubierto') cubiertaM2 += superficieAmbiente(a)
+    else if (a.cerramiento === 'semicubierto') semicubiertaM2 += superficieAmbiente(a)
+    else descubiertaM2 += superficieAmbiente(a)
   }
   const pasosSuperficie: Paso[] = []
   if (p.superficieManual) {
@@ -202,7 +203,7 @@ export function calcular(p: Proyecto, norma: Normativa): Calculo {
   const ambientes: Record<Id, PmuAmbiente> = {}
   for (const a of Object.values(p.ambientes)) {
     const requerido = grado
-      ? norma.puntosMinimos({ uso: a.uso, gradoId: grado.valor.id, superficieM2: a.superficieM2, largoM: a.largoM })
+      ? norma.puntosMinimos({ uso: a.uso, gradoId: grado.valor.id, superficieM2: superficieAmbiente(a), largoM: a.largoM })
       : undefined
     const actual: Record<string, number> = {}
     const modulos: Record<string, number> = {}

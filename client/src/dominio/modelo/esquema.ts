@@ -1,7 +1,10 @@
 import { z } from 'zod'
 import type { ArtefactoCatalogo } from '../catalogo/tipos'
 import type { PlantillaCircuito } from '../plantillas/tipos'
-import { ESQUEMA_ACTUAL, type Elemento, type Proyecto } from './tipos'
+import { esquemaPlanoFacil } from '../planofacil/esquema'
+import { esquemaSandbox } from '../sandbox/esquema'
+import { cabecera, capacidad, cerramiento, circuito, diferencial, funcionRed, id, noNegativo, positivo, potencia, tomas } from './esquemaBase'
+import { ESQUEMA_ACTUAL, type Ambiente, type Elemento, type Proyecto } from './tipos'
 
 /**
  * Validación de un proyecto que viene de afuera (archivo importado o
@@ -9,18 +12,6 @@ import { ESQUEMA_ACTUAL, type Elemento, type Proyecto } from './tipos'
  * el compilador avisa si se desfasan.
  */
 
-const id = z.string().min(1)
-const positivo = z.number().positive()
-const noNegativo = z.number().nonnegative()
-const polos = z.union([z.literal(2), z.literal(4)])
-
-const potencia = z.object({
-  valor: noNegativo,
-  unidad: z.enum(['W', 'VA']),
-  fp: z.number().positive().max(1).optional(),
-})
-
-const tomas = z.object({ cantidad: z.number().int().positive(), corrienteA: positivo })
 const usoBoca = z.enum(['iluminacion', 'tomacorriente', 'mixta', 'conexion_fija'])
 const caja = z.enum(['rectangular', 'cuadrada', 'octogonal', 'en_tablero'])
 const tipoMando = z.enum([
@@ -35,7 +26,8 @@ const tipoMando = z.enum([
   'automatico_escalera',
 ])
 const tipoCarga = z.enum(['luminaria', 'artefacto', 'ventilador', 'motor', 'fuente_mbt'])
-const funcionRed = z.enum(['linea', 'neutro', 'pe', 'alimentacion_efecto', 'retorno', 'viajero', 'mando'])
+
+const posicion = z.object({ plantaId: id, x: z.number(), y: z.number() })
 
 const elementoBase = {
   id,
@@ -44,7 +36,7 @@ const elementoBase = {
   ambienteId: id.nullable(),
   grupoId: id.optional(),
   rol: z.string().optional(),
-  posicion: z.object({ plantaId: id, x: z.number(), y: z.number() }).optional(),
+  posicion: posicion.optional(),
 }
 
 const elemento: z.ZodType<Elemento> = z.discriminatedUnion('clase', [
@@ -82,7 +74,7 @@ const elemento: z.ZodType<Elemento> = z.discriminatedUnion('clase', [
     clase: z.literal('contenedor'),
     tipo: z.enum(['regleta', 'alargue', 'adaptador']),
     conectadaA: id,
-    capacidadMax: z.union([potencia, z.object({ corrienteA: positivo })]),
+    capacidadMax: capacidad,
   }),
 ])
 
@@ -124,6 +116,19 @@ const artefacto: z.ZodType<ArtefactoCatalogo> = z.object({
   origen: z.enum(['sistema', 'usuario']),
 })
 
+const ambiente: z.ZodType<Ambiente> = z.object({
+  id,
+  plantaId: id,
+  nombre: z.string(),
+  orden: z.number(),
+  uso: z.string(),
+  superficieM2: noNegativo,
+  cerramiento,
+  largoM: noNegativo.optional(),
+  plano: z.object({ x: z.number().optional(), y: z.number().optional(), anchoM: positivo.optional(), largoM: positivo.optional() }).optional(),
+  color: z.string().optional(),
+})
+
 export const esquemaProyecto: z.ZodType<Proyecto> = z.object({
   esquema: z.literal(ESQUEMA_ACTUAL),
   id,
@@ -136,20 +141,7 @@ export const esquemaProyecto: z.ZodType<Proyecto> = z.object({
   superficieManual: z.object({ cubiertaM2: noNegativo, semicubiertaM2: noNegativo }).optional(),
   opciones: z.object({ aplicarSimultaneidad: z.boolean(), fpPorDefecto: z.number().positive().max(1) }),
   plantas: z.record(id, z.object({ id, nombre: z.string(), orden: z.number() })),
-  ambientes: z.record(
-    id,
-    z.object({
-      id,
-      plantaId: id,
-      nombre: z.string(),
-      orden: z.number(),
-      uso: z.string(),
-      superficieM2: noNegativo,
-      cerramiento: z.enum(['cubierto', 'semicubierto', 'descubierto']),
-      largoM: noNegativo.optional(),
-      geometria: z.object({ puntos: z.array(z.tuple([z.number(), z.number()])) }).optional(),
-    }),
-  ),
+  ambientes: z.record(id, ambiente),
   tableros: z.record(
     id,
     z.object({
@@ -159,31 +151,12 @@ export const esquemaProyecto: z.ZodType<Proyecto> = z.object({
       orden: z.number(),
       alimentadoDesdeTableroId: id.optional(),
       ambienteId: id.optional(),
-      cabecera: z.object({ tipo: z.enum(['PIA', 'seccionador', 'diferencial']), inA: positivo, polos }).optional(),
-      diferenciales: z.array(z.object({ id, inA: positivo, sensibilidadMa: positivo, polos })),
+      posicion: posicion.optional(),
+      cabecera: cabecera.optional(),
+      diferenciales: z.array(diferencial),
     }),
   ),
-  circuitos: z.record(
-    id,
-    z.object({
-      id,
-      tableroId: id,
-      orden: z.number(),
-      nombre: z.string(),
-      tipo: z.string(),
-      proteccion: z.object({ inA: positivo, polos, curva: z.enum(['B', 'C', 'D']).optional(), diferencialId: id.optional() }),
-      conductor: z.object({
-        seccionMm2: positivo,
-        seccionPEMm2: positivo.optional(),
-        metodo: z.string(),
-        circuitosEnLaCaneria: z.number().int().positive(),
-        longitudM: noNegativo.optional(),
-      }),
-      fase: z.enum(['L1', 'L2', 'L3']).optional(),
-      demandaManualVA: noNegativo.optional(),
-      notas: z.string().optional(),
-    }),
-  ),
+  circuitos: z.record(id, circuito),
   elementos: z.record(id, elemento),
   grupos: z.record(
     id,
@@ -199,7 +172,10 @@ export const esquemaProyecto: z.ZodType<Proyecto> = z.object({
   ),
   plantillasPropias: z.record(z.string(), plantilla),
   catalogoPropio: z.record(id, artefacto),
+  sandboxes: z.record(id, esquemaSandbox),
+  planoFacil: esquemaPlanoFacil.optional(),
 })
 
+export const esquemaAmbiente = ambiente
 export const esquemaPlantilla = plantilla
 export const esquemaArtefacto = artefacto

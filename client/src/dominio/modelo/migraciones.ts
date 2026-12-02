@@ -7,7 +7,12 @@ type Dato = Record<string, unknown>
  * el formato: subir ESQUEMA_ACTUAL, agregar acá la función y un test con un
  * archivo de la versión anterior.
  */
-const MIGRACIONES: Record<number, (dato: Dato) => Dato> = {}
+const MIGRACIONES: Record<number, (dato: Dato) => Dato> = {
+  // 1 → 2: llegan los sandboxes.
+  1: (dato) => ({ ...dato, sandboxes: {} }),
+  // 2 → 3: llega el Plano Fácil. Es opcional: no hay nada que agregar.
+  2: (dato) => dato,
+}
 
 export class ErrorDeVersion extends Error {}
 

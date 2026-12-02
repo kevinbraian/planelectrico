@@ -1,0 +1,657 @@
+{
+  "version": 1,
+  "opciones": {
+    "alturaTechoM": 2.5,
+    "alturasM": {
+      "medidor": 0.75,
+      "tablero": 1.3,
+      "boca_pared": 2.2,
+      "toma": 0.3,
+      "interruptor": 1.1,
+      "jabalina": 0
+    },
+    "confirmadas": {
+      "techo": true,
+      "alturas": true
+    },
+    "desperdicio": 0.25,
+    "largoRolloM": 25,
+    "diametroPorDefectoMm": 22,
+    "contarDesnivelEnPared": false
+  },
+  "ambientes": {
+    "3CR3YWriJn": {
+      "id": "3CR3YWriJn",
+      "nombre": "Dormitorio",
+      "uso": "dormitorio",
+      "cerramiento": "cubierto",
+      "x": -0.1,
+      "y": 0.2,
+      "anchoM": 3,
+      "largoM": 3.6
+    },
+    "_M3aiU2lXQ": {
+      "id": "_M3aiU2lXQ",
+      "nombre": "Estar",
+      "uso": "sala_estar",
+      "cerramiento": "cubierto",
+      "x": -0.1,
+      "y": 3.8,
+      "anchoM": 4,
+      "largoM": 5
+    },
+    "-Y9i-nYn-a": {
+      "id": "-Y9i-nYn-a",
+      "nombre": "Baño",
+      "uso": "bano",
+      "cerramiento": "cubierto",
+      "x": 3.9,
+      "y": 2.3,
+      "anchoM": 2.2,
+      "largoM": 1.5
+    },
+    "RCq5SbaY3m": {
+      "id": "RCq5SbaY3m",
+      "nombre": "Cocina",
+      "uso": "cocina",
+      "cerramiento": "cubierto",
+      "x": 3.9,
+      "y": 3.8,
+      "anchoM": 2.2,
+      "largoM": 3.8
+    }
+  },
+  "tableros": {
+    "msQTnjHvHA": {
+      "id": "msQTnjHvHA",
+      "nombre": "Tablero seccional",
+      "tipo": "principal",
+      "diferenciales": []
+    }
+  },
+  "circuitos": {
+    "iaz9EfzX7H": {
+      "id": "iaz9EfzX7H",
+      "tableroId": "msQTnjHvHA",
+      "orden": 1,
+      "nombre": "IUG 1",
+      "tipo": "IUG",
+      "proteccion": {
+        "inA": 10,
+        "polos": 2
+      },
+      "conductor": {
+        "seccionMm2": 1.5,
+        "metodo": "embutida_B1",
+        "circuitosEnLaCaneria": 1
+      }
+    },
+    "41pkLnXXoi": {
+      "id": "41pkLnXXoi",
+      "tableroId": "msQTnjHvHA",
+      "orden": 2,
+      "nombre": "TUG 1",
+      "tipo": "TUG",
+      "proteccion": {
+        "inA": 20,
+        "polos": 2
+      },
+      "conductor": {
+        "seccionMm2": 2.5,
+        "metodo": "embutida_B1",
+        "circuitosEnLaCaneria": 1
+      }
+    }
+  },
+  "puntos": {
+    "-Gww58i8DU": {
+      "id": "-Gww58i8DU",
+      "x": 0.14,
+      "y": 9.64,
+      "tipo": "medidor"
+    },
+    "msQTnjHvHA": {
+      "id": "msQTnjHvHA",
+      "x": 0.14,
+      "y": 8.59,
+      "alturaM": 1.1,
+      "tipo": "tablero"
+    },
+    "1DjA4Ieyu8": {
+      "id": "1DjA4Ieyu8",
+      "nombre": "Boca 1",
+      "x": 1.5,
+      "y": 7.2,
+      "tipo": "boca_techo",
+      "circuitoId": "iaz9EfzX7H"
+    },
+    "_bi3v013AV": {
+      "id": "_bi3v013AV",
+      "nombre": "Boca 2",
+      "x": 5.09,
+      "y": 8.24,
+      "tipo": "boca_techo",
+      "circuitoId": "iaz9EfzX7H"
+    },
+    "fi0QcWNy-m": {
+      "id": "fi0QcWNy-m",
+      "nombre": "Boca 3",
+      "x": 1.5,
+      "y": 5.2,
+      "tipo": "boca_techo",
+      "circuitoId": "iaz9EfzX7H"
+    },
+    "BPRC8WsZb_": {
+      "id": "BPRC8WsZb_",
+      "nombre": "Boca 4",
+      "x": 4.9,
+      "y": 5.8,
+      "tipo": "boca_techo",
+      "circuitoId": "iaz9EfzX7H"
+    },
+    "LZdG_GfjLA": {
+      "id": "LZdG_GfjLA",
+      "nombre": "Boca 5",
+      "x": 1.4,
+      "y": 2,
+      "tipo": "boca_techo",
+      "circuitoId": "iaz9EfzX7H"
+    },
+    "e7yiOmI1t2": {
+      "id": "e7yiOmI1t2",
+      "nombre": "Interruptor 1-2-3",
+      "x": 3.74,
+      "y": 7.59,
+      "tipo": "interruptor",
+      "circuitoId": "iaz9EfzX7H",
+      "efectos": 3,
+      "comanda": [
+        [
+          "1DjA4Ieyu8"
+        ],
+        [
+          "_bi3v013AV"
+        ],
+        [
+          "fi0QcWNy-m"
+        ]
+      ],
+      "combinaCon": "8NVm8JDUpf"
+    },
+    "8NVm8JDUpf": {
+      "id": "8NVm8JDUpf",
+      "nombre": "Interruptor 3",
+      "x": 2.74,
+      "y": 3.94,
+      "tipo": "interruptor",
+      "circuitoId": "iaz9EfzX7H",
+      "efectos": 1,
+      "comanda": [
+        [
+          "fi0QcWNy-m"
+        ]
+      ],
+      "combinaCon": "e7yiOmI1t2"
+    },
+    "U121REjbNd": {
+      "id": "U121REjbNd",
+      "nombre": "Interruptor 4",
+      "x": 4.1,
+      "y": 7.3,
+      "tipo": "interruptor",
+      "circuitoId": "iaz9EfzX7H",
+      "efectos": 1,
+      "comanda": [
+        [
+          "BPRC8WsZb_"
+        ]
+      ]
+    },
+    "wdq3kR2OBg": {
+      "id": "wdq3kR2OBg",
+      "nombre": "Interruptor 5",
+      "x": 2.8,
+      "y": 2.5,
+      "tipo": "interruptor",
+      "circuitoId": "iaz9EfzX7H",
+      "efectos": 1,
+      "comanda": [
+        [
+          "LZdG_GfjLA"
+        ]
+      ]
+    },
+    "12zxCIaw3c": {
+      "id": "12zxCIaw3c",
+      "nombre": "Interruptor 6",
+      "x": 4.09,
+      "y": 3.19,
+      "tipo": "interruptor",
+      "circuitoId": "iaz9EfzX7H",
+      "efectos": 1,
+      "comanda": [
+        [
+          "-U6DJKlZYB"
+        ]
+      ]
+    },
+    "A1gk1j02_J": {
+      "id": "A1gk1j02_J",
+      "nombre": "Tomas del dormitorio",
+      "x": 0.14,
+      "y": 7.49,
+      "tipo": "toma",
+      "circuitoId": "41pkLnXXoi",
+      "modulos": 2,
+      "corrienteA": 10
+    },
+    "_Flcv4LcMZ": {
+      "id": "_Flcv4LcMZ",
+      "nombre": "Toma de la cocina",
+      "x": 5.89,
+      "y": 5.49,
+      "alturaM": 1.1,
+      "tipo": "toma",
+      "circuitoId": "41pkLnXXoi",
+      "modulos": 1,
+      "corrienteA": 10
+    },
+    "calVPg5jXF": {
+      "id": "calVPg5jXF",
+      "nombre": "Toma de la cocina 2",
+      "x": 5.89,
+      "y": 7.34,
+      "tipo": "toma",
+      "circuitoId": "41pkLnXXoi",
+      "modulos": 1,
+      "corrienteA": 10
+    },
+    "FtZ6bj5-pF": {
+      "id": "FtZ6bj5-pF",
+      "x": 0.59,
+      "y": 9.04,
+      "tipo": "jabalina"
+    },
+    "Z8TCudKCUA": {
+      "id": "Z8TCudKCUA",
+      "x": 0.14,
+      "y": 5.14,
+      "tipo": "toma",
+      "circuitoId": "41pkLnXXoi",
+      "modulos": 2,
+      "corrienteA": 10
+    },
+    "AehQRBVata": {
+      "id": "AehQRBVata",
+      "x": 0.14,
+      "y": 2.99,
+      "tipo": "toma",
+      "circuitoId": "41pkLnXXoi",
+      "modulos": 1,
+      "corrienteA": 10
+    },
+    "2cQifVuWWp": {
+      "id": "2cQifVuWWp",
+      "x": 0.14,
+      "y": 1.09,
+      "tipo": "toma",
+      "circuitoId": "41pkLnXXoi",
+      "modulos": 1,
+      "corrienteA": 10
+    },
+    "Kf-64cahfc": {
+      "id": "Kf-64cahfc",
+      "x": 2.69,
+      "y": 1.09,
+      "tipo": "toma",
+      "circuitoId": "41pkLnXXoi",
+      "modulos": 1,
+      "corrienteA": 10
+    },
+    "-U6DJKlZYB": {
+      "id": "-U6DJKlZYB",
+      "x": 4.39,
+      "y": 3.64,
+      "tipo": "boca_pared",
+      "circuitoId": "iaz9EfzX7H",
+      "nombre": "paredbaño"
+    },
+    "BFIKeQf2aE": {
+      "id": "BFIKeQf2aE",
+      "x": 5.89,
+      "y": 3.99,
+      "tipo": "toma",
+      "circuitoId": "41pkLnXXoi",
+      "modulos": 2,
+      "corrienteA": 10
+    },
+    "WOysevj35X": {
+      "id": "WOysevj35X",
+      "x": 5.09,
+      "y": 3.99,
+      "tipo": "toma",
+      "circuitoId": "41pkLnXXoi",
+      "modulos": 1,
+      "corrienteA": 10
+    },
+    "ycq_F8V6_b": {
+      "id": "ycq_F8V6_b",
+      "x": 4.84,
+      "y": 3.59,
+      "tipo": "toma",
+      "circuitoId": "41pkLnXXoi",
+      "modulos": 1,
+      "corrienteA": 10
+    }
+  },
+  "ductos": {
+    "Pf0JZIpBh9": {
+      "id": "Pf0JZIpBh9",
+      "de": "-Gww58i8DU",
+      "a": "msQTnjHvHA",
+      "diametroMm": 25,
+      "longitudManualM": 2
+    },
+    "L7tGRRX13l": {
+      "id": "L7tGRRX13l",
+      "de": "1DjA4Ieyu8",
+      "a": "fi0QcWNy-m",
+      "diametroMm": 22,
+      "longitudManualM": 2
+    },
+    "Cz9BeNiPU-": {
+      "id": "Cz9BeNiPU-",
+      "de": "fi0QcWNy-m",
+      "a": "LZdG_GfjLA",
+      "diametroMm": 22,
+      "longitudManualM": 4
+    },
+    "41dTwKGfFE": {
+      "id": "41dTwKGfFE",
+      "de": "1DjA4Ieyu8",
+      "a": "BPRC8WsZb_",
+      "diametroMm": 22,
+      "longitudManualM": 3.5
+    },
+    "sGypWWXhFt": {
+      "id": "sGypWWXhFt",
+      "de": "BPRC8WsZb_",
+      "a": "_bi3v013AV",
+      "diametroMm": 22,
+      "longitudManualM": 2.5
+    },
+    "mPMHWOrt1W": {
+      "id": "mPMHWOrt1W",
+      "de": "1DjA4Ieyu8",
+      "a": "e7yiOmI1t2",
+      "diametroMm": 22,
+      "longitudManualM": 2.5
+    },
+    "kAbRA9mSTG": {
+      "id": "kAbRA9mSTG",
+      "de": "1DjA4Ieyu8",
+      "a": "msQTnjHvHA",
+      "diametroMm": 22,
+      "longitudManualM": 2
+    },
+    "RwOe51aiuU": {
+      "id": "RwOe51aiuU",
+      "de": "_bi3v013AV",
+      "a": "e7yiOmI1t2",
+      "diametroMm": 22,
+      "longitudManualM": 1.5
+    },
+    "R9tdKoBVNt": {
+      "id": "R9tdKoBVNt",
+      "de": "BPRC8WsZb_",
+      "a": "U121REjbNd",
+      "diametroMm": 22,
+      "longitudManualM": 2
+    },
+    "VrkmHHl7ck": {
+      "id": "VrkmHHl7ck",
+      "de": "fi0QcWNy-m",
+      "a": "8NVm8JDUpf",
+      "diametroMm": 22,
+      "longitudManualM": 2
+    },
+    "Ae_zrUuQJh": {
+      "id": "Ae_zrUuQJh",
+      "de": "LZdG_GfjLA",
+      "a": "wdq3kR2OBg",
+      "diametroMm": 22,
+      "longitudManualM": 1.5
+    },
+    "dRPhRCKQPV": {
+      "id": "dRPhRCKQPV",
+      "de": "msQTnjHvHA",
+      "a": "A1gk1j02_J",
+      "diametroMm": 22,
+      "longitudManualM": 12.5
+    },
+    "FAnW2mGzLY": {
+      "id": "FAnW2mGzLY",
+      "de": "_Flcv4LcMZ",
+      "a": "calVPg5jXF",
+      "diametroMm": 22,
+      "longitudManualM": 5
+    },
+    "sIH4kHx2sN": {
+      "id": "sIH4kHx2sN",
+      "de": "BPRC8WsZb_",
+      "a": "_Flcv4LcMZ",
+      "diametroMm": 22,
+      "longitudManualM": 1.5
+    },
+    "XVRnT94jh3": {
+      "id": "XVRnT94jh3",
+      "de": "FtZ6bj5-pF",
+      "a": "msQTnjHvHA",
+      "diametroMm": 22,
+      "vertices": [
+        {
+          "x": 0.6,
+          "y": 8.6
+        }
+      ]
+    },
+    "du-7bZUZsv": {
+      "id": "du-7bZUZsv",
+      "de": "Z8TCudKCUA",
+      "a": "A1gk1j02_J",
+      "diametroMm": 22
+    },
+    "n7wV6UqF50": {
+      "id": "n7wV6UqF50",
+      "de": "2cQifVuWWp",
+      "a": "Kf-64cahfc",
+      "diametroMm": 22,
+      "vertices": [
+        {
+          "x": 0.15,
+          "y": 0.3
+        },
+        {
+          "x": 2.7,
+          "y": 0.3
+        }
+      ]
+    },
+    "AIyGo8jGvu": {
+      "id": "AIyGo8jGvu",
+      "de": "2cQifVuWWp",
+      "a": "AehQRBVata",
+      "diametroMm": 22
+    },
+    "UCIANdBasn": {
+      "id": "UCIANdBasn",
+      "de": "-U6DJKlZYB",
+      "a": "12zxCIaw3c",
+      "diametroMm": 22,
+      "vertices": [
+        {
+          "x": 4,
+          "y": 3.75
+        },
+        {
+          "x": 3.95,
+          "y": 3.35
+        }
+      ]
+    },
+    "HkEnXxpRyR": {
+      "id": "HkEnXxpRyR",
+      "de": "-U6DJKlZYB",
+      "a": "BPRC8WsZb_",
+      "diametroMm": 22
+    },
+    "vKhNCUdQZM": {
+      "id": "vKhNCUdQZM",
+      "de": "WOysevj35X",
+      "a": "ycq_F8V6_b",
+      "diametroMm": 22
+    },
+    "3i-vMganMI": {
+      "id": "3i-vMganMI",
+      "de": "WOysevj35X",
+      "a": "BFIKeQf2aE",
+      "diametroMm": 22
+    },
+    "RVz05Na8H9": {
+      "id": "RVz05Na8H9",
+      "de": "BFIKeQf2aE",
+      "a": "_Flcv4LcMZ",
+      "diametroMm": 22
+    },
+    "Z_RJP4H4wU": {
+      "id": "Z_RJP4H4wU",
+      "de": "AehQRBVata",
+      "a": "Z8TCudKCUA",
+      "diametroMm": 22
+    }
+  },
+  "siluetas": {
+    "Lpf9OD7Ch5": {
+      "id": "Lpf9OD7Ch5",
+      "tipo": "inodoro",
+      "x": 5.15,
+      "y": 3.45,
+      "rotacion": 180
+    },
+    "v8aP8LT4B5": {
+      "id": "v8aP8LT4B5",
+      "tipo": "bidet",
+      "x": 5.74,
+      "y": 3.48,
+      "rotacion": 180
+    },
+    "AESDLKSKmj": {
+      "id": "AESDLKSKmj",
+      "tipo": "lavatorio",
+      "x": 4.45,
+      "y": 3.6,
+      "rotacion": 180
+    },
+    "vHbkUUIZ4T": {
+      "id": "vHbkUUIZ4T",
+      "tipo": "lavatorio",
+      "x": 5.9,
+      "y": 4.65,
+      "rotacion": 90
+    },
+    "Ke_tuhK5Uh": {
+      "id": "Ke_tuhK5Uh",
+      "tipo": "cocina",
+      "x": 5.75,
+      "y": 6,
+      "rotacion": 270
+    },
+    "AHq1vx-M5j": {
+      "id": "AHq1vx-M5j",
+      "tipo": "cama_2_plazas",
+      "x": 1.45,
+      "y": 1.2,
+      "rotacion": 0
+    },
+    "luSmNC_E93": {
+      "id": "luSmNC_E93",
+      "tipo": "lavarropas",
+      "x": 4.3,
+      "y": 4.1,
+      "rotacion": 0
+    },
+    "vQGJR5kfy-": {
+      "id": "vQGJR5kfy-",
+      "tipo": "puerta",
+      "x": 3.4,
+      "y": 8.3,
+      "rotacion": 270
+    },
+    "BhvIxmERIi": {
+      "id": "BhvIxmERIi",
+      "tipo": "rectangulo",
+      "x": 3.4,
+      "y": 3.05,
+      "rotacion": 0,
+      "anchoM": 1,
+      "largoM": 1.5
+    },
+    "Iz6WZRUely": {
+      "id": "Iz6WZRUely",
+      "tipo": "puerta",
+      "x": 2.45,
+      "y": 2.8,
+      "rotacion": 270
+    },
+    "2DK8Lc5f6E": {
+      "id": "2DK8Lc5f6E",
+      "tipo": "puerta",
+      "x": 4.3,
+      "y": 2.8,
+      "rotacion": 90
+    },
+    "hnVtFZ1Rfp": {
+      "id": "hnVtFZ1Rfp",
+      "tipo": "rectangulo",
+      "x": 5.48,
+      "y": 4.1,
+      "rotacion": 0,
+      "anchoM": 1.25,
+      "largoM": 0.5
+    },
+    "qEgbjME7a8": {
+      "id": "qEgbjME7a8",
+      "tipo": "rectangulo",
+      "x": 5.75,
+      "y": 5.33,
+      "rotacion": 0,
+      "anchoM": 0.6,
+      "largoM": 0.75
+    },
+    "N0HbOxMuD0": {
+      "id": "N0HbOxMuD0",
+      "tipo": "mesa",
+      "x": 2.15,
+      "y": 5.95,
+      "rotacion": 90
+    },
+    "qYyJn9mzd7": {
+      "id": "qYyJn9mzd7",
+      "tipo": "rectangulo",
+      "x": 5.78,
+      "y": 7,
+      "rotacion": 0,
+      "anchoM": 0.66,
+      "largoM": 0.2
+    },
+    "YBgHaTysiZ": {
+      "id": "YBgHaTysiZ",
+      "tipo": "ducha",
+      "x": 1.43,
+      "y": 3.5,
+      "rotacion": 0,
+      "anchoM": 2.95,
+      "largoM": 0.5
+    }
+  }
+}

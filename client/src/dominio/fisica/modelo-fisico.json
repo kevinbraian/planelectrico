@@ -1,0 +1,51 @@
+{
+  "_meta": {
+    "datosAl": "2026-10-05",
+    "nota": "Valores físicos y de normas de producto que NO salen de la AEA 90364-7-770. Están escritos de memoria como punto de partida: cada bloque queda con 'verificado: false' hasta que una persona lo contraste contra su fuente. Lo que sí está en la 770 (k, Ra máxima, tensión límite de contacto, I²t orientativo) vive en aea-770.json."
+  },
+
+  "cobre": {
+    "fuente": "IEC 60028 (cobre recocido patrón)",
+    "verificado": false,
+    "_nota": "La temperatura de servicio no está acá: se toma la temperatura inicial de la Tabla 770.15.II. Control cruzado: con estos valores, 2,5 mm² da cerca de los 15 V/A·km de la Tabla 770.15.IV.",
+    "resistividadOhmMm2PorM": 0.017241,
+    "temperaturaDeReferenciaC": 20,
+    "coeficienteDeTemperaturaPorK": 0.00393
+  },
+
+  "pia": {
+    "fuente": "IEC 60898-1",
+    "verificado": false,
+    "_nota": "Múltiplos de la corriente asignada In. Entre 'noDisparaHasta' y 'disparaDesde' el disparo magnético no está garantizado. Los tres puntos del térmico son los de ensayo; lo que pasa entre ellos lo interpola la app (criterio propio).",
+    "magnetico": {
+      "B": { "noDisparaHasta": 3, "disparaDesde": 5 },
+      "C": { "noDisparaHasta": 5, "disparaDesde": 10 },
+      "D": { "noDisparaHasta": 10, "disparaDesde": 20 }
+    },
+    "tiempoInstantaneoS": 0.1,
+    "termico": {
+      "noDisparo": { "multiplo": 1.13, "tiempoS": 3600 },
+      "disparo": { "multiplo": 1.45, "tiempoS": 3600 },
+      "intermedio": { "multiplo": 2.55, "minS": 1, "maxS": 60, "maxSobreLimiteS": 120, "limiteInA": 32 }
+    }
+  },
+
+  "diferencial": {
+    "fuente": "IEC 61008-1 (tipo general, sin retardo)",
+    "verificado": false,
+    "_nota": "Múltiplos de la corriente diferencial asignada. Por debajo de 'noDisparaHasta' no debe actuar; entre ese valor y 1 puede actuar.",
+    "noDisparaHasta": 0.5,
+    "tiemposMaximos": [
+      { "multiplo": 1, "s": 0.3 },
+      { "multiplo": 2, "s": 0.15 },
+      { "multiplo": 5, "s": 0.04 }
+    ]
+  },
+
+  "adiabatico": {
+    "fuente": "IEC 60364-4-43",
+    "verificado": false,
+    "_nota": "Duración hasta la que vale comparar I²·t contra k²·S² (calentamiento sin disipación).",
+    "duracionMaximaS": 5
+  }
+}

@@ -1,3 +1,4 @@
+import { verificarSandbox } from '../sandbox/integridad'
 import { bocaDe, esBoca, esCarga, esContenedor, esMando } from './consultas'
 import type { Proyecto } from './tipos'
 
@@ -48,6 +49,10 @@ export function verificarIntegridad(p: Proyecto): string[] {
         problemas.push(`"${nombre}" está conectado en círculo y no llega a ninguna boca.`)
       }
     }
+  }
+
+  for (const s of Object.values(p.sandboxes)) {
+    problemas.push(...verificarSandbox(s).map((problema) => `Sandbox "${s.nombre}": ${problema}`))
   }
 
   return problemas

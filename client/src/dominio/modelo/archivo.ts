@@ -55,6 +55,7 @@ export function importarProyecto(texto: string): ResultadoLectura {
   if (typeof dato !== 'object' || dato === null) {
     return { ok: false, errores: ['El archivo no contiene un proyecto.'] }
   }
-  const conSobre = dato as Partial<Sobre>
+  const conSobre = dato as Partial<Sobre> & { sandbox?: unknown }
+  if (conSobre.sandbox && !conSobre.proyecto) return { ok: false, errores: ['Ese archivo es un sandbox suelto: importalo desde la vista Sandbox.'] }
   return leerProyecto(conSobre.app === APP && conSobre.proyecto ? conSobre.proyecto : dato)
 }

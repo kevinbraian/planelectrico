@@ -50,6 +50,7 @@ export function crearProyecto(opciones: { norma: Normativa; nombre?: string; mod
     grupos: {},
     plantillasPropias: {},
     catalogoPropio: {},
+    sandboxes: {},
   }
 }
 
@@ -74,7 +75,12 @@ export function nuevoAmbiente(p: Proyecto, norma: Normativa, uso: string): Ambie
  * Arranca con la sección mínima del tipo y la térmica comercial más grande
  * que esa sección admite, para que un circuito recién creado no nazca en falta.
  */
-export function nuevoCircuito(p: Proyecto, norma: Normativa, tipo: string, tableroId?: Id): Circuito {
+export function nuevoCircuito(
+  p: { tableros: Record<Id, { id: Id; orden?: number }>; circuitos: Record<Id, Circuito> },
+  norma: Normativa,
+  tipo: string,
+  tableroId?: Id,
+): Circuito {
   const def = norma.tipoCircuito(tipo)?.valor
   const metodo = norma.metodosInstalacion()[0]?.id ?? ''
   const calibres = norma.calibresComerciales()
@@ -86,7 +92,7 @@ export function nuevoCircuito(p: Proyecto, norma: Normativa, tipo: string, table
   const tope = Math.min(def?.maxProteccionA ?? Infinity, iz.ok ? iz.valor : Infinity)
   const inA = calibres.filter((c) => c <= tope).at(-1) ?? Math.min(...calibres)
 
-  const tablero = tableroId ?? Object.values(p.tableros).sort((a, b) => a.orden - b.orden)[0]?.id ?? ''
+  const tablero = tableroId ?? Object.values(p.tableros).sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0))[0]?.id ?? ''
   const delMismoTipo = Object.values(p.circuitos).filter((c) => c.tipo === tipo).length
   return {
     id: nuevoId(),
@@ -145,7 +151,7 @@ export function nuevaCarga(p: Proyecto, conectadaA: Id, tipo: TipoCarga): Carga 
  * Puntos de partida tomados de los productos más comunes, no de la norma. El
  * usuario los reemplaza por lo que dice el aparato que tiene instalado.
  */
-const CAPACIDAD_HABITUAL_DE_REGLETA_A = 10
+export const CAPACIDAD_HABITUAL_DE_REGLETA_A = 10
 const CORRIENTE_HABITUAL_DE_DIFERENCIAL_A = 40
 
 export function nuevoContenedor(p: Proyecto, conectadaA: Id, tipo: TipoContenedor): Contenedor {

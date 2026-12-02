@@ -53,6 +53,9 @@ const NOMBRES_BLOQUE: Record<string, string> = {
   conductores: 'Secciones mínimas',
   ampacidad: 'Corriente admisible y agrupamiento',
   proteccion: 'Protección y coordinación',
+  puestaATierra: 'Puesta a tierra y tensión de contacto',
+  cortocircuito: 'Cortocircuito y energía pasante',
+  identificacionConductores: 'Colores de los conductores',
 }
 
 type RefDatos = { clausula?: string; tabla?: string; pagina?: number }
@@ -340,6 +343,47 @@ export function crearNormativaAea770(d: DatosAea770): Normativa {
 
     refCoordinacion() {
       return cita(d.proteccion.ref)
+    },
+
+    esquemaDeTierra() {
+      const t = d.puestaATierra
+      return { valor: { esquema: t.esquema, raMaxOhm: t.raMaxOhm }, ref: cita(t.ref) }
+    },
+
+    tensionLimiteDeContactoV() {
+      const t = d.puestaATierra.tensionLimiteContacto
+      return { valor: t.V, ref: cita(t.ref) }
+    },
+
+    iccMaxEnElOrigenA() {
+      const i = d.cortocircuito.iccMaxOrigenA
+      return { valor: i.valor, ref: cita(i.ref) }
+    },
+
+    iccDeEjemploA() {
+      const i = d.cortocircuito.iccDeEjemploA
+      return { valor: i.valor, ref: cita(i.ref), detalle: 'Valor del ejemplo de cálculo de la norma, no un valor típico.' }
+    },
+
+    kDeConductor() {
+      const k = d.cortocircuito.k
+      return { valor: { k: k.cobrePVC, temperaturaInicialC: k.temperaturaInicialC, temperaturaFinalC: k.temperaturaFinalC }, ref: cita(k.ref) }
+    },
+
+    refPoderDeCorte() {
+      return cita(d.cortocircuito.poderDeCorte.ref)
+    },
+
+    energiaPasanteMaxA2s({ inA, poderDeCorteA, clase, curva }) {
+      const e = d.cortocircuito.energiaPasanteMaxA2s
+      const tabla = e.tablas.find((t) => inA > t.inMayorQueA && inA <= t.inHastaA)
+      const valor = tabla?.porPoderDeCorteA[String(poderDeCorteA)]?.[String(clase)]?.[curva]
+      return valor === undefined || !tabla ? undefined : { valor, ref: cita({ ...e.ref, tabla: tabla.tabla }) }
+    },
+
+    coloresDeConductores() {
+      const c = d.identificacionConductores
+      return { valor: c.colores, ref: cita(c.ref) }
     },
 
     verificacion() {

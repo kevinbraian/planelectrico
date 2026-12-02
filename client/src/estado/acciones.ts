@@ -8,6 +8,7 @@ import {
   nuevoMando,
 } from '@/dominio/modelo/fabrica'
 import { borrarAmbiente, borrarCircuito, borrarDiferencial, borrarElemento } from '@/dominio/modelo/operaciones'
+import { fijarTodos, reasignarAmbientes, ubicar } from '@/dominio/modelo/plano'
 import type {
   Ambiente,
   Boca,
@@ -62,6 +63,29 @@ export function actualizarAmbiente(id: Id, receta: (a: Ambiente) => void): void 
 }
 
 export const quitarAmbiente = (id: Id) => editar((p) => borrarAmbiente(p, id))
+
+/**
+ * Guarda de una vez la posición o las medidas de varios ambientes en el plano:
+ * es un solo paso de deshacer. Lo que está ubicado en el plano pasa a ser del
+ * ambiente que ahora lo contiene.
+ */
+export function ubicarAmbientes(cambios: Record<Id, NonNullable<Ambiente['plano']>>): void {
+  editar((p) => {
+    for (const [id, plano] of Object.entries(cambios)) {
+      const a = p.ambientes[id]
+      if (a) a.plano = { ...a.plano, ...plano }
+    }
+    reasignarAmbientes(p)
+  })
+}
+
+// --- Plano -----------------------------------------------------------------------
+
+/** Guarda dónde quedaron tableros, bocas y mandos en el plano, en metros. Cada uno pasa a ser del ambiente donde está. */
+export const ubicarEnPlano = (cambios: Record<Id, { x: number; y: number }>) => editar((p) => ubicar(p, cambios))
+
+/** Deja guardados, donde se ven, los símbolos que todavía estaban repartidos por la app. */
+export const fijarTodoEnElPlano = () => editar(fijarTodos)
 
 // --- Tablero ---------------------------------------------------------------------
 

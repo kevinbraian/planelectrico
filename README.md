@@ -4,6 +4,8 @@ Web app para mapear y validar instalaciones eléctricas de viviendas en Argentin
 
 Cargás los ambientes, el tablero y cada circuito con sus bocas y lo que tienen conectado. La app calcula el grado de electrificación, la demanda y las corrientes, y avisa qué no cumple, citando la cláusula o la tabla de la norma de donde sale cada advertencia.
 
+Con **Plano Fácil** también dibujás el plano de la casa con sus ductos, y la app saca los metros de caño y cable, la lista de materiales y el presupuesto.
+
 **Demo:** https://miplanelectrico.web.app
 
 > **Es una ayuda de diseño.** No reemplaza el proyecto ni la verificación de un profesional matriculado. Que la app no muestre observaciones no significa que la instalación cumpla la norma: revisa solo una parte (ver [Alcance](#alcance-de-la-verificación)).
@@ -20,6 +22,14 @@ Cargás los ambientes, el tablero y cada circuito con sus bocas y lo que tienen 
 - **Sandbox**: un lienzo para armar un conexionado cable por cable (alimentación, protecciones, interruptores, lámparas, tomas) y probarlo. En modo Prueba se le da tensión, se accionan los interruptores y se provocan fallas a propósito: fase con neutro, fase a la carcasa, un cable cortado, polaridad invertida. La app muestra qué enciende, la corriente de cada cable, qué protección actúa y por qué. Las plantillas de la biblioteca se insertan como kits ya cableados, y cualquier circuito del proyecto se puede abrir en un sandbox para probarlo.
 - **Unifilar**: el diagrama del tablero (cabecera, diferenciales y cada circuito con su térmica, sus conductores, sus bocas y su demanda), generado de lo ya cargado. Marca los circuitos con errores o avisos y se descarga como SVG.
 - **Plano**: los ambientes como rectángulos a escala y, encima, cada tablero, boca e interruptor. Al soltar un símbolo en un ambiente pasa a ser de ese ambiente, y los puntos mínimos se actualizan en el momento.
+- **Plano Fácil**: un plano hecho para contar materiales, como se hace a mano. Se dibujan los ambientes, se ubican el tablero, las bocas, los tomacorrientes y los interruptores, y se unen con ductos. Se arranca de cero, desde el ejemplo (una vivienda con dormitorio, estar, baño y cocina) o desde un sandbox del proyecto.
+  - **Cómputo de cañería**: los metros de caño horizontal y horizontal + vertical por tipo de circuito (iluminación, tomacorrientes…), con las bajadas a la altura de cada punto y el desperdicio. La acometida, la alimentación y la tierra van aparte.
+  - **Cables**: qué conductores pasan por cada ducto, anotados como en el plano (`2x1,5+2x2,5+TT`), y los metros de cada sección y color.
+  - **Materiales y presupuesto**: caños, cables, cajas, módulos, tablero y puesta a tierra. Con el precio de cada material sale el total, que se descarga como texto en columnas o como imagen PNG para mandarlo por mensaje.
+  - **Consumo**: una calculadora con los aparatos enchufados y las luces, las horas por día y el valor del kWh. Con la herramienta Probar se prenden luces y aparatos sobre el plano y se ve lo que consumen en el momento.
+  - **Simplificar**: busca, para los mismos puntos, una red de ductos más corta y barata. Cada circuito se arma como un árbol de Steiner (heurística de Kou, Markowsky y Berman), los circuitos comparten los caños que ya están, se prueban varios órdenes y se queda con el más barato. Los caños que se saturan pasan al diámetro que alcanza.
+
+  Las alturas de montaje, el desperdicio y los diámetros de caño son criterios de la app (`client/src/dominio/planofacil/criterios.json`), no valores de la norma, y se editan en cada plano. Simplificar controla la ocupación de los caños, pero no las curvas ni la distancia entre cajas.
 - **Proyectos**: se guardan en el navegador, con deshacer y rehacer, y se exportan e importan como JSON.
 
 > **La simulación del sandbox es didáctica.** Modela régimen permanente simplificado y cargas como resistencia equivalente, sin corrientes de arranque ni transitorios. Las curvas de las protecciones y la resistividad del cobre vienen de `client/src/dominio/fisica/modelo-fisico.json`, con valores todavía sin verificar contra sus normas. No es un cálculo certificado.
@@ -93,6 +103,10 @@ client/src/
 │  ├─ reglas/      una regla por archivo; validar(proyecto, norma) devuelve las advertencias
 │  ├─ plantillas/  circuitos prearmados como datos, y su inserción
 │  ├─ unifilar/    el diagrama unifilar como árbol, a partir del proyecto y del cálculo
+│  ├─ sandbox/     conexionado cable por cable: dispositivos, empalmes y kits
+│  ├─ simulacion/  red nodal y protecciones para el modo Prueba del sandbox
+│  ├─ fisica/      curvas de protecciones y resistividad (modelo-fisico.json)
+│  ├─ planofacil/  plano con ductos: cómputo de cañería, cableado, materiales, consumo y simplificar
 │  └─ catalogo/    aparatos y consumo
 ├─ estado/         store con deshacer, guardado automático, repositorio de proyectos
 ├─ shell/          barra de proyecto, pestañas, paleta, panel de advertencias

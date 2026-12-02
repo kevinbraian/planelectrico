@@ -23,7 +23,7 @@ function Accion({ icono: Icono, etiqueta, ...resto }: { icono: LucideIcon; etiqu
 const escribiendo = (objetivo: EventTarget | null) =>
   objetivo instanceof HTMLElement && (objetivo.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(objetivo.tagName))
 
-/** Barra flotante inferior. En la fase del plano suma las herramientas de dibujo. */
+/** Barra flotante inferior: deshacer, rehacer, importar, exportar y ayuda. */
 export function BarraFlotante() {
   const { proyecto } = useAnalisis()
   const [ayuda, setAyuda] = useState(false)

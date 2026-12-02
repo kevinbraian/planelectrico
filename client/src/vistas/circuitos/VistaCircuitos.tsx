@@ -1,11 +1,14 @@
-import { Plus } from 'lucide-react'
+import { Plus, Spline } from 'lucide-react'
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { bocasDe, circuitosOrdenados, mandosDe } from '@/dominio/modelo/consultas'
 import { ETIQUETA_USO_BOCA } from '@/dominio/modelo/etiquetas'
 import type { Circuito, TipoMando, UsoBoca } from '@/dominio/modelo/tipos'
 import { advertenciasDeCircuito, contarPorSeveridad } from '@/dominio/reglas/filtros'
 import { actualizarCircuito, agregarBoca, agregarCircuito, agregarMando } from '@/estado/acciones'
+import { abrirCircuitoEnSandbox } from '@/estado/accionesSandbox'
 import { useAnalisis } from '@/estado/analisis'
+import { useSandboxStore } from '@/estado/sandboxStore'
 import { useUiStore } from '@/estado/uiStore'
 import { useAmbienteParaLoNuevo, useCircuitoActivo, useResaltado } from '@/shell/navegacion'
 import { Boton } from '@/ui/Boton'
@@ -71,6 +74,16 @@ function DetalleDeCircuito({ circuito: c }: { circuito: Circuito }) {
   const ambienteId = useAmbienteParaLoNuevo()
   const ambientes = useOpcionesDeAmbiente()
   const [mandoNuevo, setMandoNuevo] = useState<TipoMando>('interruptor')
+  const navegar = useNavigate()
+
+  const abrirEnSandbox = () => {
+    const r = abrirCircuitoEnSandbox(norma, c.id)
+    const { anotar, avisar, cambiarModo } = useSandboxStore.getState()
+    if (!r.ok) return avisar(r.errores.join(' '))
+    cambiarModo('edicion')
+    anotar(r.avisos)
+    navegar(`/p/${proyecto.id}/sandbox/${r.id}`)
+  }
 
   const r = calculo.circuitos[c.id]
   const tipo = r?.tipo?.valor
@@ -88,6 +101,11 @@ function DetalleDeCircuito({ circuito: c }: { circuito: Circuito }) {
             </span>
           }
           descripcion={tipo ? [tipo.nombre, tipo.tomaTipo && `tomas ${tipo.tomaTipo}`, tipo.nota].filter(Boolean).join(' · ') : 'Tipo de circuito desconocido para la norma cargada.'}
+          acciones={
+            <Boton icono={<Spline size={16} />} title="Crea un sandbox con este circuito ya cableado, para probarlo" onClick={abrirEnSandbox}>
+              Probar en el sandbox
+            </Boton>
+          }
         >
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7">
             {camposDeCircuito(c, norma, proyecto.tableros[c.tableroId]).map((campo) => (

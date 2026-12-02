@@ -16,6 +16,7 @@ import {
   Library,
   Lightbulb,
   Map,
+  PencilRuler,
   Plug,
   PlugZap,
   Power,
@@ -25,6 +26,7 @@ import {
   Shuffle,
   SlidersHorizontal,
   Sofa,
+  Spline,
   Sun,
   Timer,
   ToggleLeft,
@@ -37,7 +39,7 @@ import {
 } from 'lucide-react'
 import type { TipoCarga, TipoContenedor, TipoMando, UsoBoca } from '@/dominio/modelo/tipos'
 
-/** Íconos genéricos de lucide. La simbología eléctrica propia llega con el unifilar. */
+/** Íconos genéricos de lucide para listas y paletas. La simbología eléctrica está en las vistas del unifilar y del plano. */
 
 export const ICONO_USO_BOCA: Record<UsoBoca, LucideIcon> = {
   iluminacion: Lightbulb,
@@ -92,8 +94,6 @@ export interface Pestana {
   id: string
   etiqueta: string
   icono: LucideIcon
-  /** Fase del plan en la que se habilita; sin fase, ya está disponible. */
-  fase?: number
 }
 
 export const PESTANAS: Pestana[] = [
@@ -103,6 +103,8 @@ export const PESTANAS: Pestana[] = [
   { id: 'resumen', etiqueta: 'Resumen', icono: ClipboardList },
   { id: 'biblioteca', etiqueta: 'Biblioteca', icono: Library },
   { id: 'catalogo', etiqueta: 'Catálogo', icono: BookOpen },
-  { id: 'unifilar', etiqueta: 'Unifilar', icono: Workflow, fase: 4 },
-  { id: 'plano', etiqueta: 'Plano', icono: Map, fase: 5 },
+  { id: 'sandbox', etiqueta: 'Sandbox', icono: Spline },
+  { id: 'unifilar', etiqueta: 'Unifilar', icono: Workflow },
+  { id: 'plano', etiqueta: 'Plano', icono: Map },
+  { id: 'plano-facil', etiqueta: 'Plano Fácil', icono: PencilRuler },
 ]

@@ -17,17 +17,23 @@ import { Pestanas } from './Pestanas'
 export function AppShell({ children }: { children: ReactNode }) {
   const panelAdvertencias = useUiStore((s) => s.panelAdvertencias)
   const pestana = usePestanaActiva()
+  // El sandbox y el plano traen su propia paleta y ocupan todo el ancho.
+  const esLienzo = pestana === 'sandbox' || pestana === 'plano' || pestana === 'plano-facil'
   return (
     <div className="flex h-full flex-col">
       <BarraProyecto />
       <Pestanas />
       <div className="relative flex min-h-0 flex-1">
-        <PanelLateral />
+        {!esLienzo && <PanelLateral />}
         <div className="relative flex min-w-0 flex-1 flex-col">
-          {/* La clave por pestaña hace que cada una arranque desde arriba. */}
-          <main key={pestana} className="min-h-0 flex-1 overflow-y-auto px-4 pb-28 pt-4">
-            <div className="mx-auto flex max-w-6xl flex-col gap-4">{children}</div>
-          </main>
+          {esLienzo ? (
+            <main className="min-h-0 flex-1">{children}</main>
+          ) : (
+            // La clave por pestaña hace que cada una arranque desde arriba.
+            <main key={pestana} className="min-h-0 flex-1 overflow-y-auto px-4 pb-28 pt-4">
+              <div className="mx-auto flex max-w-6xl flex-col gap-4">{children}</div>
+            </main>
+          )}
           <BarraFlotante />
         </div>
         {panelAdvertencias && <PanelAdvertencias />}

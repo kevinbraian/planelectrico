@@ -5,6 +5,7 @@ import { crearProyecto } from '@/dominio/modelo/fabrica'
 import { NORMA_POR_DEFECTO } from '@/dominio/normas/registro'
 import { repositorio, type EntradaIndice } from '@/estado/repositorio'
 import { AvisoLegal } from '@/shell/AvisoLegal'
+import { BotonTema } from '@/shell/BotonTema'
 import { Importador } from '@/shell/Importador'
 import { Boton } from '@/ui/Boton'
 import { Vacio } from '@/ui/Dato'
@@ -32,10 +33,11 @@ export function PaginaInicio() {
         <span className="grid size-9 place-items-center rounded-xl bg-marca text-white">
           <House size={20} />
         </span>
-        <div>
+        <div className="min-w-0 flex-1">
           <h1 className="text-base font-semibold">Plan Eléctrico</h1>
           <p className="text-xs text-tinta-suave">Instalaciones de viviendas según {NORMA_POR_DEFECTO.nombre}</p>
         </div>
+        <BotonTema />
       </header>
 
       <main className="min-h-0 flex-1 overflow-y-auto px-4 py-6">

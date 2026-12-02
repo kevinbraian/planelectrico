@@ -3,24 +3,52 @@ import { nuevoId } from '@/dominio/modelo/fabrica'
 import type { Proyecto } from '@/dominio/modelo/tipos'
 import { repositorio } from '@/estado/repositorio'
 
-const nombreDeArchivo = (nombre: string) =>
-  `${
-    nombre
-      .normalize('NFD')
-      .replace(/[̀-ͯ]/g, '')
-      .replace(/[^a-zA-Z0-9]+/g, '-')
-      .replace(/^-|-$/g, '')
-      .toLowerCase() || 'proyecto'
-  }.planelectrico.json`
+/** "Mi casa" → "mi-casa": sin tildes ni espacios, para un nombre de archivo. */
+const base = (nombre: string, porDefecto: string) =>
+  nombre
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-zA-Z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .toLowerCase() || porDefecto
 
-/** Descarga el proyecto como archivo JSON. */
-export function descargarProyecto(proyecto: Proyecto): void {
-  const url = URL.createObjectURL(new Blob([exportarProyecto(proyecto)], { type: 'application/json' }))
+function descargar(texto: string | Blob, archivo: string, tipo: string): void {
+  const url = URL.createObjectURL(typeof texto === 'string' ? new Blob([texto], { type: tipo }) : texto)
   const enlace = document.createElement('a')
   enlace.href = url
-  enlace.download = nombreDeArchivo(proyecto.nombre)
+  enlace.download = archivo
   enlace.click()
   URL.revokeObjectURL(url)
+}
+
+/** Descarga un texto como archivo JSON: "mi-casa.planelectrico.json", "combinacion.sandbox.planelectrico.json". */
+export function descargarTexto(texto: string, nombre: string, clase: 'proyecto' | 'sandbox'): void {
+  descargar(texto, `${base(nombre, clase)}${clase === 'sandbox' ? '.sandbox' : ''}.planelectrico.json`, 'application/json')
+}
+
+/** Descarga un dibujo como imagen vectorial: "mi-casa-unifilar.svg". */
+export function descargarSvg(svg: string, nombre: string, clase: 'unifilar' | 'plano'): void {
+  descargar(svg, `${base(nombre, 'proyecto')}-${clase}.svg`, 'image/svg+xml')
+}
+
+/** Descarga el presupuesto del Plano Fácil: "mi-casa-presupuesto.txt" o ".png". */
+export function descargarPresupuesto(contenido: string | Blob, nombre: string, formato: 'txt' | 'png'): void {
+  descargar(contenido, `${base(nombre, 'proyecto')}-presupuesto.${formato}`, formato === 'txt' ? 'text/plain;charset=utf-8' : 'image/png')
+}
+
+/** Descarga el proyecto como archivo JSON. */
+export const descargarProyecto = (proyecto: Proyecto) => descargarTexto(exportarProyecto(proyecto), proyecto.nombre, 'proyecto')
+
+/** Abre el selector de archivos del sistema. undefined si se cancela. */
+export function elegirArchivo(): Promise<File | undefined> {
+  return new Promise((resolver) => {
+    const entrada = document.createElement('input')
+    entrada.type = 'file'
+    entrada.accept = '.json,application/json'
+    entrada.onchange = () => resolver(entrada.files?.[0])
+    entrada.oncancel = () => resolver(undefined)
+    entrada.click()
+  })
 }
 
 /**

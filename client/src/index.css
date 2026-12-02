@@ -4,32 +4,73 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-  --color-fondo: #eef1f5;
-  --color-panel: #ffffff;
-  --color-hundido: #f5f7fa;
-  --color-borde: #e1e5eb;
-  --color-tinta: #1f2733;
-  --color-tinta-suave: #667085;
-  --color-tinta-tenue: #98a2b3;
+  --color-fondo: #0f131a;
+  --color-panel: #171c26;
+  --color-hundido: #1f2632;
+  --color-borde: #2b3443;
+  --color-borde-fuerte: #3d4759;
+  --color-tinta: #e6eaf0;
+  --color-tinta-suave: #a0abbb;
+  --color-tinta-tenue: #6f7b8d;
 
-  --color-acento: #2f7cf6;
-  --color-acento-fuerte: #1f63d6;
-  --color-acento-suave: #e8f1ff;
+  --color-acento: #3b82f6;
+  --color-acento-fuerte: #2f6fe0;
+  --color-acento-suave: #1a2c4d;
   --color-marca: #6dbb7c;
-  --color-muro: #2b3245;
+  --color-muro: #c3cad6;
+  /* Líneas de un metro en los lienzos. */
+  --color-grilla: #232b38;
+  --color-grilla-puntos: #3d4759;
 
-  --color-error: #d92d20;
-  --color-error-suave: #fef3f2;
-  --color-aviso: #b54708;
-  --color-aviso-suave: #fffaeb;
-  --color-info: #175cd3;
-  --color-info-suave: #eff8ff;
-  --color-ok: #067647;
-  --color-ok-suave: #ecfdf3;
+  --color-error: #f97066;
+  --color-error-suave: #3a1c1a;
+  --color-aviso: #fdb022;
+  --color-aviso-suave: #36280f;
+  --color-info: #53b1fd;
+  --color-info-suave: #13283f;
+  --color-ok: #47cd89;
+  --color-ok-suave: #0f2e22;
 
   --radius-tarjeta: 0.875rem;
-  --shadow-tarjeta: 0 1px 2px rgb(16 24 40 / 0.05);
-  --shadow-flotante: 0 10px 30px rgb(16 24 40 / 0.14), 0 2px 6px rgb(16 24 40 / 0.06);
+  --shadow-tarjeta: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-flotante: 0 10px 30px rgb(0 0 0 / 0.5), 0 2px 6px rgb(0 0 0 / 0.3);
+}
+
+/*
+ * Tema claro: los mismos tokens con otros valores. Lo activa el botón del
+ * encabezado (data-tema="claro" en <html>); el oscuro es el de @theme.
+ */
+:root[data-tema="claro"] {
+  --color-fondo: #f3f5f8;
+  --color-panel: #ffffff;
+  --color-hundido: #eceff4;
+  --color-borde: #dce1e9;
+  --color-borde-fuerte: #c3cad6;
+  --color-tinta: #172030;
+  --color-tinta-suave: #4f5b6e;
+  --color-tinta-tenue: #7e899b;
+
+  --color-acento: #2563eb;
+  --color-acento-fuerte: #1d4ed8;
+  --color-acento-suave: #e2ebfd;
+  --color-marca: #4a9a5b;
+  --color-muro: #5b6577;
+  --color-grilla: #e1e6ee;
+  --color-grilla-puntos: #c9d0db;
+
+  --color-error: #d92d20;
+  --color-error-suave: #fdecea;
+  --color-aviso: #b54708;
+  --color-aviso-suave: #fef3e2;
+  --color-info: #1570ef;
+  --color-info-suave: #e7f0fd;
+  --color-ok: #067647;
+  --color-ok-suave: #e5f5eb;
+
+  --shadow-tarjeta: 0 1px 2px rgb(16 24 40 / 0.08);
+  --shadow-flotante: 0 10px 30px rgb(16 24 40 / 0.14), 0 2px 6px rgb(16 24 40 / 0.08);
+
+  color-scheme: light;
 }
 
 @layer base {
@@ -37,6 +78,25 @@
   body,
   #root {
     height: 100%;
+  }
+
+  /* Barras de desplazamiento, selects y demás controles nativos, en oscuro. */
+  html {
+    color-scheme: dark;
+  }
+
+  /* Los lienzos de React Flow toman los colores del tema. */
+  .react-flow.dark,
+  .react-flow.light {
+    --xy-background-color: var(--color-fondo);
+    --xy-minimap-background-color: var(--color-panel);
+    --xy-minimap-mask-background-color: color-mix(in srgb, var(--color-fondo) 70%, transparent);
+    --xy-controls-button-background-color: var(--color-panel);
+    --xy-controls-button-background-color-hover: var(--color-hundido);
+    --xy-controls-button-color: var(--color-tinta);
+    --xy-controls-button-color-hover: var(--color-tinta);
+    --xy-controls-button-border-color: var(--color-borde);
+    --xy-attribution-background-color: transparent;
   }
 
   body {
@@ -53,7 +113,11 @@
   }
 
   dialog::backdrop {
-    background: rgb(16 24 40 / 0.45);
+    background: rgb(0 0 0 / 0.6);
+  }
+
+  :root[data-tema="claro"] dialog::backdrop {
+    background: rgb(16 24 40 / 0.35);
   }
 }
 
@@ -72,13 +136,13 @@
   }
 
   .control:hover {
-    border-color: #c9d0da;
+    border-color: var(--color-borde-fuerte);
   }
 
   .control:focus {
     outline: none;
     border-color: var(--color-acento);
-    box-shadow: 0 0 0 3px rgb(47 124 246 / 0.18);
+    box-shadow: 0 0 0 3px rgb(59 130 246 / 0.3);
   }
 
   .control:disabled {
@@ -86,10 +150,57 @@
     color: var(--color-tinta-tenue);
   }
 
+  /* Con el lienzo del sandbox muy alejado, los nombres de los elementos no se leen: se ocultan. */
+  .lienzo-lejos .nombre-de-nodo {
+    display: none;
+  }
+
+  /* Sandbox con algo elegido: lo que no tiene relación con eso pasa a segundo plano, y vuelve suave al soltarlo. */
+  .lienzo-sandbox .react-flow__node,
+  .lienzo-sandbox .react-flow__edge {
+    transition:
+      opacity 160ms ease-out,
+      filter 160ms ease-out;
+  }
+
+  .lienzo-sandbox .atenuado {
+    opacity: 0.22;
+  }
+
+  /* También apaga el resplandor de una lámpara encendida. */
+  .lienzo-sandbox .react-flow__node.atenuado {
+    filter: saturate(0.4) brightness(0.75);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lienzo-sandbox .react-flow__node,
+    .lienzo-sandbox .react-flow__edge {
+      transition: none;
+    }
+  }
+
+  /* Cable por el que circula corriente, en el modo Prueba del sandbox. */
+  .cable-vivo {
+    stroke-dasharray: 3 9;
+    animation: corriente 0.7s linear infinite;
+  }
+
   /* Resalta la fila o tarjeta recién creada, o aquella a la que lleva una advertencia. */
   .resaltado {
     outline: 2px solid var(--color-acento);
     outline-offset: -1px;
     background-color: var(--color-acento-suave);
+  }
+}
+
+@keyframes corriente {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cable-vivo {
+    animation: none;
   }
 }

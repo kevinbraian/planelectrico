@@ -10,6 +10,8 @@ const PASOS = [
   ['Tablero', 'Cargá la cabecera, los diferenciales y cada circuito con su térmica y su sección.'],
   ['Circuitos', 'A cada circuito sumale sus bocas, interruptores y lo que tiene conectado.'],
   ['Resumen', 'Mirá la demanda, las corrientes y qué cumple y qué no.'],
+  ['Unifilar', 'El diagrama del tablero se arma solo con lo cargado y se descarga como imagen.'],
+  ['Plano', 'Acomodá los ambientes y ubicá cada boca e interruptor: pasa a ser del ambiente donde lo dejás.'],
 ] as const
 
 export function DialogoAyuda({ abierto, alCerrar }: { abierto: boolean; alCerrar(): void }) {

@@ -41,7 +41,7 @@ const AUTOMATISMOS: TipoMando[] = ['sensor_movimiento', 'fotocelula', 'temporiza
 
 /**
  * Paleta de la izquierda: lo que se puede agregar en la pestaña activa. Un clic
- * lo suma al proyecto. En la fase del plano, estos mismos ítems se arrastran.
+ * lo suma al proyecto. El sandbox y el plano traen la suya, que además se arrastra.
  */
 export function PanelLateral() {
   const pestana = usePestanaActiva()

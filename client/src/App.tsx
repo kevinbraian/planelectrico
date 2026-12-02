@@ -10,6 +10,7 @@ import { VistaCircuitos } from '@/vistas/circuitos/VistaCircuitos'
 import { PaginaInicio } from '@/vistas/inicio/PaginaInicio'
 import { VistaResumen } from '@/vistas/resumen/VistaResumen'
 import { VistaTablero } from '@/vistas/tablero/VistaTablero'
+import { VistaUnifilar } from '@/vistas/unifilar/VistaUnifilar'
 
 type Carga = { ok: true } | { ok: false; errores: string[] }
 
@@ -78,6 +79,11 @@ const rutas = createBrowserRouter([
           { path: 'resumen', element: <VistaResumen /> },
           { path: 'biblioteca', element: <VistaBiblioteca /> },
           { path: 'catalogo', element: <VistaCatalogo /> },
+          { path: 'unifilar', element: <VistaUnifilar /> },
+          // Los lienzos traen React Flow: se cargan recién al abrir la pestaña.
+          { path: 'sandbox/:sandboxId?', lazy: async () => ({ Component: (await import('@/vistas/sandbox/VistaSandbox')).VistaSandbox }) },
+          { path: 'plano', lazy: async () => ({ Component: (await import('@/vistas/plano/VistaPlano')).VistaPlano }) },
+          { path: 'plano-facil', lazy: async () => ({ Component: (await import('@/vistas/planofacil/VistaPlanoFacil')).VistaPlanoFacil }) },
           { path: '*', element: <Navigate to="ambientes" replace /> },
         ],
       },

@@ -16,12 +16,15 @@ const ASPECTO: Record<Severidad, { icono: LucideIcon; color: string; plural: str
 
 /** Una advertencia: mensaje, sugerencia y la cita de la norma. Si recibe `alElegir`, es un botón que lleva al objetivo. */
 export function ItemAdvertencia({ advertencia: a, alElegir }: { advertencia: Advertencia; alElegir?: (a: Advertencia) => void }) {
+  const { proyecto } = useAnalisis()
   const { icono: Icono, color } = ASPECTO[a.severidad]
+  const ambiente = a.objetivo.ambienteId ? proyecto.ambientes[a.objetivo.ambienteId] : undefined
   const contenido = (
     <>
       <Icono size={16} className={cx('mt-0.5 shrink-0', color)} />
       <span className="flex min-w-0 flex-col gap-0.5">
         <span>{a.mensaje}</span>
+        {ambiente && <span className="text-xs text-tinta-suave">En {ambiente.nombre || 'Sin nombre'}</span>}
         {a.sugerencia && <span className="text-tinta-suave">{a.sugerencia}</span>}
         <Cita referencia={a.referencia} />
       </span>

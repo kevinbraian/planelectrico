@@ -7,6 +7,7 @@ import { useAnalisis } from '@/estado/analisis'
 import { useUiStore } from '@/estado/uiStore'
 import { Boton } from '@/ui/Boton'
 import { cx } from '@/ui/cx'
+import { BotonTema } from './BotonTema'
 import { DialogoOpciones } from './DialogoOpciones'
 
 /** Barra superior: nombre del proyecto, datos vivos y acceso a las advertencias. */
@@ -70,6 +71,7 @@ export function BarraProyecto() {
         {errores + avisos === 0 && <span className="hidden sm:inline">Sin observaciones</span>}
       </button>
 
+      <BotonTema />
       <Boton variante="fantasma" icono={<Settings size={18} />} aria-label="Opciones del proyecto" title="Opciones del proyecto" onClick={() => setOpciones(true)} />
       <DialogoOpciones abierto={opciones} alCerrar={() => setOpciones(false)} />
     </header>

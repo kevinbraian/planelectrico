@@ -1,6 +1,7 @@
 import { Plus, Trash } from 'lucide-react'
 import { useState } from 'react'
 import type { PmuAmbiente } from '@/dominio/calculo/tipos'
+import { rectangulosSolapados, superficieAmbiente, tieneMedidas } from '@/dominio/modelo/ambientes'
 import { ordenar } from '@/dominio/modelo/consultas'
 import { ETIQUETA_CERRAMIENTO } from '@/dominio/modelo/etiquetas'
 import type { Ambiente, Cerramiento } from '@/dominio/modelo/tipos'
@@ -21,7 +22,7 @@ import { Tarjeta } from '@/ui/Tarjeta'
 const CERRAMIENTOS = (Object.keys(ETIQUETA_CERRAMIENTO) as Cerramiento[]).map((valor) => ({ valor, etiqueta: ETIQUETA_CERRAMIENTO[valor] }))
 
 /** Bocas que tiene el ambiente contra las que pide la norma, por tipo de circuito. */
-function PuntosMinimos({ pmu, norma }: { pmu: PmuAmbiente | undefined; norma: Normativa }) {
+export function PuntosMinimos({ pmu, norma }: { pmu: PmuAmbiente | undefined; norma: Normativa }) {
   if (!pmu?.requerido) return <span className="text-tinta-tenue">—</span>
   const { valor: req, ref } = pmu.requerido
   return (
@@ -45,7 +46,7 @@ function PuntosMinimos({ pmu, norma }: { pmu: PmuAmbiente | undefined; norma: No
           </span>
         )
       })}
-      {req.faltaLargo && <Insignia tono="aviso">falta el largo</Insignia>}
+      {req.faltaLargo && <Insignia tono="aviso">falta el recorrido</Insignia>}
     </div>
   )
 }
@@ -53,6 +54,15 @@ function PuntosMinimos({ pmu, norma }: { pmu: PmuAmbiente | undefined; norma: No
 function FilaAmbiente({ ambiente: a, usos, pmu, norma }: { ambiente: Ambiente; usos: UsoAmbienteDef[]; pmu: PmuAmbiente | undefined; norma: Normativa }) {
   const { ref, className } = useResaltado<HTMLTableRowElement>(a.id)
   const pideLargo = usos.find((u) => u.id === a.uso)?.pideLargo ?? false
+  const conMedidas = tieneMedidas(a)
+  const medir = (lado: 'anchoM' | 'largoM', v: number | undefined) =>
+    actualizarAmbiente(a.id, (x) => {
+      const plano = { ...x.plano }
+      if (v === undefined || v <= 0) delete plano[lado]
+      else plano[lado] = v
+      if (Object.keys(plano).length > 0) x.plano = plano
+      else delete x.plano
+    })
   return (
     <tr ref={ref} className={cx('border-t border-borde align-top', className)}>
       <td className="py-1.5 pl-4 pr-1.5">
@@ -67,13 +77,26 @@ function FilaAmbiente({ ambiente: a, usos, pmu, norma }: { ambiente: Ambiente; u
         />
       </td>
       <td className="px-1.5 py-1.5">
-        <EntradaNumero
-          aria-label="Superficie en metros cuadrados"
-          min={0}
-          placeholder="0"
-          valor={a.superficieM2 || undefined}
-          onCambio={(v) => actualizarAmbiente(a.id, (x) => void (x.superficieM2 = Math.max(0, v ?? 0)))}
-        />
+        <div className="flex items-center gap-1">
+          <EntradaNumero aria-label="Ancho en metros" min={0} placeholder="ancho" valor={a.plano?.anchoM} onCambio={(v) => medir('anchoM', v)} />
+          <span className="text-tinta-tenue">×</span>
+          <EntradaNumero aria-label="Largo en metros" min={0} placeholder="largo" valor={a.plano?.largoM} onCambio={(v) => medir('largoM', v)} />
+        </div>
+      </td>
+      <td className="px-1.5 py-1.5">
+        {conMedidas ? (
+          <span className="flex h-8 items-center tabular-nums" title="Calculada: ancho × largo. Para cargarla a mano, borrá las medidas.">
+            {formatear(superficieAmbiente(a))}
+          </span>
+        ) : (
+          <EntradaNumero
+            aria-label="Superficie en metros cuadrados"
+            min={0}
+            placeholder="0"
+            valor={a.superficieM2 || undefined}
+            onCambio={(v) => actualizarAmbiente(a.id, (x) => void (x.superficieM2 = Math.max(0, v ?? 0)))}
+          />
+        )}
       </td>
       <td className="px-1.5 py-1.5">
         <Selector aria-label="Cerramiento" valor={a.cerramiento} opciones={CERRAMIENTOS} onCambio={(v) => actualizarAmbiente(a.id, (x) => void (x.cerramiento = v))} />
@@ -81,7 +104,7 @@ function FilaAmbiente({ ambiente: a, usos, pmu, norma }: { ambiente: Ambiente; u
       <td className="px-1.5 py-1.5">
         {pideLargo ? (
           <EntradaNumero
-            aria-label="Largo en metros"
+            aria-label="Recorrido en metros"
             min={0}
             placeholder="m"
             valor={a.largoM}
@@ -114,6 +137,7 @@ export function VistaAmbientes() {
   const ambientes = ordenar(Object.values(proyecto.ambientes))
   const r = calculo.proyecto
   const minimos = r.circuitosMinimos?.valor
+  const solapados = rectangulosSolapados(ambientes.filter(tieneMedidas))
 
   const agregar = (
     <div className="flex items-center gap-2">
@@ -158,22 +182,31 @@ export function VistaAmbientes() {
 
       <Tarjeta
         titulo="Ambientes"
-        descripcion="Un ambiente integrado (cocina-comedor) se carga como dos, cada uno con sus m²."
+        descripcion="Un ambiente integrado (cocina-comedor) se carga como dos, cada uno con sus m². Con ancho y largo, la superficie se calcula sola y el ambiente se puede dibujar de fondo en el sandbox."
         acciones={agregar}
         alBorde
       >
+        {solapados.length > 0 && (
+          <p className="border-b border-borde px-4 py-2 text-xs text-aviso">
+            En el plano se superponen {solapados.map(([a, b]) => `${proyecto.ambientes[a]?.nombre} y ${proyecto.ambientes[b]?.nombre}`).join('; ')}: esa superficie se está contando dos veces.
+            Acomodalos desde el sandbox.
+          </p>
+        )}
         {ambientes.length === 0 ? (
           <Vacio titulo="Todavía no hay ambientes">Elegí un uso y tocá Agregar, o usá la paleta de la izquierda.</Vacio>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[52rem] text-left">
+            <table className="w-full min-w-[60rem] text-left">
               <thead className="text-xs font-medium text-tinta-suave">
                 <tr>
-                  <th className="w-[22%] py-2 pl-4 pr-1.5 font-medium">Nombre</th>
-                  <th className="w-[22%] px-1.5 py-2 font-medium">Uso</th>
-                  <th className="w-[10%] px-1.5 py-2 font-medium">Superficie (m²)</th>
-                  <th className="w-[14%] px-1.5 py-2 font-medium">Cerramiento</th>
-                  <th className="w-[9%] px-1.5 py-2 font-medium">Largo (m)</th>
+                  <th className="w-[18%] py-2 pl-4 pr-1.5 font-medium">Nombre</th>
+                  <th className="w-[18%] px-1.5 py-2 font-medium">Uso</th>
+                  <th className="w-[15%] px-1.5 py-2 font-medium">Ancho × largo (m)</th>
+                  <th className="w-[9%] px-1.5 py-2 font-medium">Superficie (m²)</th>
+                  <th className="w-[12%] px-1.5 py-2 font-medium">Cerramiento</th>
+                  <th className="w-[9%] px-1.5 py-2 font-medium" title="Pasillos, balcones y escaleras: los puntos mínimos van por metro lineal">
+                    Recorrido (m)
+                  </th>
                   <th className="px-1.5 py-2 font-medium">Puntos mínimos</th>
                   <th className="w-12" />
                 </tr>
